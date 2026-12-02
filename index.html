@@ -1,233 +1,223 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>JerryScript</title>
-    <meta name="description" content="jerryscript.me">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body class="is-loading">
-    <!-- TELA DE LOADING CÊNICA -->
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader-inner">
-        <div class="preloader-vinyl">
-          <div class="preloader-grooves"></div>
-          <div class="preloader-center">
-            <span>JS</span>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corinthians — Monitor do Rebaixamento | Brasileirão 2026 • 38ª Rodada</title>
+  <meta name="description" content="Monitoramento em tempo real dos jogos decisivos da 38ª rodada do Brasileirão 2026, calculando pontos, vitórias, saldo de gols e confronto direto para o Corinthians." />
+  <link rel="icon" type="image/png" href="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="brand">
+        <img src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Corinthians" class="brand-crest" />
+        <div class="brand-text">
+          <span class="brand-title">TIMÃO MONITOR</span>
+          <span class="brand-sub">BRASILEIRÃO 2026 • 38ª RODADA</span>
         </div>
-        <div class="preloader-brand">JERRYSCRIPT</div>
-        <div class="preloader-bar-track">
-          <div class="preloader-bar-fill" id="preloader-fill"></div>
-        </div>
+      </div>
+
+      <div class="header-controls">
+        <span class="live-pill">● TEMPO REAL</span>
+
+        <button type="button" id="btn-sound" class="icon-btn" title="Ativar alerta sonoro quando sair gol">🔇 Som</button>
+        <button type="button" id="btn-refresh" class="icon-btn" title="Atualizar placares agora">↻ Atualizar</button>
       </div>
     </div>
 
-    <!-- Iluminação cênica e atmosfera -->
-    <div class="museum-spotlight" id="museum-spotlight" aria-hidden="true"></div>
-    <div class="flashlight-mask" id="flashlight-mask" aria-hidden="true"></div>
-    <div class="prism-beam-layer" id="prism-beam-layer" aria-hidden="true"></div>
-    <div class="ambient-dust" id="ambient-dust" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="grain-layer" aria-hidden="true"></div>
-
-    <!-- Parafusos ornamentais de canto (Easter Eggs silenciosos nos 4 cantos) -->
-    <div class="corner-rivet corner-tl" id="egg-corner-tl" aria-hidden="true"></div>
-    <div class="corner-rivet corner-tr" id="egg-corner-tr" aria-hidden="true"></div>
-    <div class="corner-rivet corner-bl" id="egg-corner-bl" aria-hidden="true"></div>
-    <div class="corner-rivet corner-br" id="egg-corner-br" aria-hidden="true"></div>
-
-    <header class="museum-header reveal-top">
-      <div class="header-inner">
-        <a href="#" class="museum-brand" id="museum-brand-link">
-          <span class="brand-crest" id="egg-crest">JS</span>
-          <span class="brand-main" id="egg-brand-main">JERRYSCRIPT</span>
-        </a>
+    <div class="sync-strip">
+      <div class="container sync-strip-inner">
+        <div class="sync-info">
+          <span id="sync-dot" class="sync-dot"></span>
+          <span id="sync-text">Conectando à API ESPN...</span>
+        </div>
+        <div class="sync-bar-track" aria-hidden="true">
+          <div id="sync-progress" class="sync-bar-fill"></div>
+        </div>
       </div>
-    </header>
-
-    <main class="museum-main">
-      <!-- VITRINE 3D PRINCIPAL -->
-      <section class="exhibit-hall" id="exposicao">
-        <div class="exhibit-stage-col reveal-left">
-          <div class="exhibit-stage" id="stage-3d">
-            <div class="stage-beam" aria-hidden="true"></div>
-
-            <div class="scene-3d" id="scene-3d">
-              <div class="rig-float-wrapper" id="rig-float-wrapper">
-                <div class="rig-3d is-empty" id="rig-3d">
-                  <!-- VITROLA VAZIA 3D (Aparece quando nenhum álbum foi selecionado ainda) -->
-                  <div class="empty-turntable-3d" id="empty-turntable">
-                    <div class="tt-plinth">
-                      <div class="tt-plinth-badge">JERRYSCRIPT // DIRECT DRIVE</div>
-                      <div class="tt-power-led"></div>
-                      <!-- Prato de alumínio escovado e tapete de borracha -->
-                      <div class="tt-platter">
-                        <div class="tt-strobe-rim"></div>
-                        <div class="tt-rubber-mat">
-                          <div class="tt-mat-ring r1"></div>
-                          <div class="tt-mat-ring r2"></div>
-                          <div class="tt-mat-ring r3"></div>
-                          <div class="tt-spindle-pin"></div>
-                        </div>
-                      </div>
-                      <!-- Braço da agulha (Tonearm) em repouso -->
-                      <div class="tt-tonearm-assembly">
-                        <div class="tt-arm-base">
-                          <div class="tt-arm-counterweight"></div>
-                          <div class="tt-arm-pivot"></div>
-                          <div class="tt-arm-rod"></div>
-                          <div class="tt-headshell"></div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- CONJUNTO DO ÁLBUM + VINIL 3D (Oculto até o visitante escolher um disco) -->
-                  <div class="active-record-group" id="active-record-group" hidden>
-                    <div class="vinyl-disc-wrapper" id="vinyl-disc-wrapper">
-                      <div class="vinyl-disc spinning" id="vinyl-disc" data-vinyl-style="classic-black">
-                        <div class="vinyl-rotor" id="vinyl-rotor">
-                          <div class="vinyl-grooves"></div>
-                          <div class="vinyl-label" id="vinyl-center-label">
-                            <img
-                              src="assets/covers/dark-side-label.jpg"
-                              alt=""
-                              class="vinyl-label-img"
-                              id="vinyl-label-img"
-                              draggable="false"
-                            >
-                            <div class="spindle-hole"></div>
-                          </div>
-                        </div>
-                        <div class="vinyl-sheen" id="vinyl-sheen" aria-hidden="true"></div>
-                      </div>
-                    </div>
-
-                    <div class="sleeve-3d" id="sleeve-3d">
-                      <div class="sleeve-face sleeve-front" id="sleeve-front">
-                        <div class="sleeve-art" id="sleeve-art-container"></div>
-                        <div class="sleeve-ringwear" aria-hidden="true"></div>
-                        <div class="sleeve-glare" id="sleeve-glare" aria-hidden="true"></div>
-                      </div>
-
-                      <div class="sleeve-face sleeve-spine">
-                        <span id="spine-text"></span>
-                      </div>
-
-                      <div class="sleeve-face sleeve-back" id="sleeve-back">
-                        <img
-                          src="assets/covers/dark-side-back.jpg"
-                          alt=""
-                          class="sleeve-cover-img"
-                          id="sleeve-back-img"
-                          draggable="false"
-                        >
-                        <div class="sleeve-ringwear" aria-hidden="true"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="pedestal-shadow" aria-hidden="true"></div>
-
-            <!-- Botões só aparecem quando um disco está colocado (ou atalho para ir para a grade) -->
-            <div class="exhibit-controls" id="exhibit-controls" hidden role="group">
-              <button type="button" class="gallery-btn primary" id="btn-toggle-vinyl">
-                <span id="btn-vinyl-label">Guardar Disco</span>
-              </button>
-              <button type="button" class="gallery-btn" id="btn-flip-sleeve">
-                <span>Virar Capa</span>
-              </button>
-              <button type="button" class="gallery-btn icon-only" id="btn-reset-angle">
-                <span>Centralizar</span>
-              </button>
-              <button type="button" class="gallery-btn" id="btn-eject-album">
-                <span>Retirar da Vitrola</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="exhibit-plaque-col reveal-right">
-          <div class="museum-plaque" id="museum-plaque">
-            <div class="plaque-content-anim" id="plaque-anim">
-              <div class="plaque-top">
-                <span class="plaque-number" id="exhibit-index">— / 08</span>
-                <span class="plaque-era" id="active-era-tag">EM ESPERA • 33⅓ RPM</span>
-              </div>
-
-              <h1 class="plaque-title" id="active-album-title">Vitrola em Espera</h1>
-              <div class="plaque-artist" id="active-album-artist">Nenhum disco no prato</div>
-
-              <div class="plaque-divider"></div>
-
-              <p class="plaque-description" id="active-album-notes">
-                Escolha um dos discos abaixo para colocá-lo no prato e inspecionar a capa, a contracapa e o vinil em 3D.
-              </p>
-
-              <dl class="plaque-specs" id="plaque-specs" hidden>
-                <div>
-                  <dt>GRAVADORA</dt>
-                  <dd id="spec-studio">—</dd>
-                </div>
-                <div>
-                  <dt>CATÁLOGO</dt>
-                  <dd id="active-cat-num">—</dd>
-                </div>
-                <div>
-                  <dt>FORMATO</dt>
-                  <dd>12" LP • 33⅓ RPM</dd>
-                </div>
-              </dl>
-
-              <div class="plaque-tracks-wrap" id="plaque-tracks-wrap" hidden>
-                <div class="plaque-tracks-header">FAIXAS</div>
-                <ol class="plaque-tracklist" id="back-tracklist"></ol>
-              </div>
-
-              <div class="empty-state-cta" id="empty-state-cta">
-                <a href="#galeria" class="gallery-btn primary">Escolher um Disco ↓</a>
-              </div>
-            </div>
-
-            <div class="plaque-nav">
-              <button type="button" class="plaque-nav-btn" id="btn-prev-album">← Anterior</button>
-              <button type="button" class="plaque-nav-btn" id="btn-next-album">Próximo →</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- GRADE DE DISCOS -->
-      <section class="gallery-Wing" id="galeria">
-        <div class="gallery-grid" id="crate-grid"></div>
-      </section>
-
-      <footer class="museum-footer" id="contato">
-        <div class="footer-inner">
-          <span class="footer-title">jerryscript.me</span>
-          <div class="footer-links">
-            <a href="#discord" class="footer-link" data-copy-discord="JerryScript" id="discord-copy-label">
-              Discord: JerryScript
-            </a>
-          </div>
-        </div>
-      </footer>
-    </main>
-
-    <div class="museum-toast" id="cheat-toast" hidden aria-live="polite">
-      <span id="cheat-toast-desc"></span>
     </div>
+  </header>
 
-    <script src="app.js"></script>
-  </body>
+  <main class="container main-content">
+    <!-- Painel Hero de Status -->
+    <section id="hero-panel" class="hero-panel theme-pre" aria-live="polite">
+      <div class="hero-left">
+        <div class="hero-badge-row">
+          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Escudo do Corinthians" class="hero-crest" />
+          <span id="hero-badge" class="hero-badge">PRÉ-JOGO • 38ª RODADA</span>
+        </div>
+
+        <h1 id="hero-headline" class="hero-headline">PRATICAMENTE SALVO — DEPENDE SÓ DE SI</h1>
+        <p id="hero-subtext" class="hero-subtext">Carregando status ao vivo...</p>
+
+        <div class="kpi-grid">
+          <div class="kpi-pill">
+            <span class="kpi-label">POSIÇÃO</span>
+            <span id="kpi-pos" class="kpi-value">14º</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">PONTOS</span>
+            <span id="kpi-pts" class="kpi-value">44</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">VITÓRIAS</span>
+            <span id="kpi-wins" class="kpi-value">11</span>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">SALDO (SG)</span>
+            <span id="kpi-sg" class="kpi-value">0</span>
+          </div>
+        </div>
+
+        <div class="rivals-gauge">
+          <div class="rivals-gauge-header">
+            <span>Rivais diretos à frente do Corinthians</span>
+            <strong id="rivals-gauge-text">1 / 4 necessários para cair</strong>
+          </div>
+          <div class="rivals-gauge-track">
+            <div id="rivals-gauge-fill" class="rivals-gauge-fill" style="width: 25%"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-spotlight">
+        <div class="spot-top">
+          <span class="spot-tag">JOGO PRINCIPAL</span>
+          <span id="spot-clock" class="match-clock state-pre">HOJE 21:30</span>
+        </div>
+
+        <div class="spot-scoreboard">
+          <div class="spot-team">
+            <img id="spot-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/4936.png" alt="Remo" />
+            <span id="spot-home-name" class="spot-team-name">Remo</span>
+          </div>
+
+          <div class="spot-scores">
+            <span id="spot-home-score" class="spot-num">-</span>
+            <span class="spot-sep">×</span>
+            <span id="spot-away-score" class="spot-num">-</span>
+          </div>
+
+          <div class="spot-team">
+            <img id="spot-away-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Corinthians" />
+            <span id="spot-away-name" class="spot-team-name">Corinthians</span>
+          </div>
+        </div>
+
+        <div id="spot-venue" class="spot-venue">Mangueirão, Belém</div>
+
+        <div id="spot-countdown" class="spot-countdown">
+          <span>Início previsto às 21h30 (BRT):</span>
+          <strong id="spot-countdown-val">--h --m --s</strong>
+        </div>
+
+        <div id="spot-events" class="spot-events" hidden></div>
+      </aside>
+    </section>
+
+    <!-- Termômetro dos 5 fatores -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Termômetro &amp; Critérios de Rebaixamento</h2>
+          <p class="section-subtitle">Para o Corinthians cair para 17º, precisa perder do Remo <strong>E</strong> ser ultrapassado por <strong>4 dos 5</strong> concorrentes abaixo.</p>
+        </div>
+      </div>
+      <div id="conditions-grid" class="conditions-grid"></div>
+    </section>
+
+    <!-- Jogos Decisivos -->
+    <section class="section-block">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Jogos Decisivos da 38ª Rodada</h2>
+          <p class="section-subtitle">As 5 partidas que definem a permanência ou queda na parte inferior da tabela (todas hoje às 21h30 BRT).</p>
+        </div>
+      </div>
+
+      <div id="key-matches-grid" class="matches-grid"></div>
+
+      <div class="other-matches-toggle-wrap">
+        <button type="button" id="btn-toggle-others" class="toggle-others-btn">Ver outros 5 jogos da 38ª rodada ▼</button>
+      </div>
+      <div id="other-matches-wrap" hidden>
+        <div id="other-matches-grid" class="matches-grid other-matches-grid"></div>
+      </div>
+    </section>
+
+    <!-- Tabela Ao Vivo + Feed de Lances -->
+    <section class="section-block bottom-split">
+      <div class="standings-panel card-surface">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Tabela Ao Vivo (Critérios CBF)</h2>
+            <p class="section-subtitle">Ordem oficial: 1º P → 2º V → 3º SG → 4º GP → 5º Confronto Direto (entre 2 clubes)</p>
+          </div>
+          <div class="tab-switch">
+            <button type="button" id="btn-tab-z4" class="tab-btn active">Luta contra Z-4 (12º–20º)</button>
+            <button type="button" id="btn-tab-all" class="tab-btn">Completa (1º–20º)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th class="col-rank">#</th>
+                <th class="col-delta" title="Variação em relação à 37ª rodada">Δ</th>
+                <th class="col-team">Clube</th>
+                <th class="col-pts">P</th>
+                <th>J</th>
+                <th>V</th>
+                <th>E</th>
+                <th>D</th>
+                <th>GP</th>
+                <th>GC</th>
+                <th class="col-sg">SG</th>
+              </tr>
+            </thead>
+            <tbody id="standings-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="table-legend">
+          <span><i class="dot-legend dot-cor"></i> Corinthians</span>
+          <span><i class="dot-legend dot-z4"></i> Zona de Rebaixamento (17º–20º)</span>
+          <span><i class="dot-legend dot-lib"></i> G-4</span>
+        </div>
+      </div>
+
+      <aside class="feed-panel card-surface">
+        <div class="panel-header">
+          <div>
+            <h2 class="section-title">Lances Decisivos</h2>
+            <p class="section-subtitle">Gols e cartões vermelhos dos 5 jogos-chave</p>
+          </div>
+        </div>
+        <div id="events-feed" class="events-feed"></div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Dados ao vivo via <strong>ESPN Live API</strong> (atualização automática a cada 15 segundos, sem backend).
+      </p>
+      <p class="footer-note">
+        A classificação ao vivo aplica os placares em andamento da 38ª rodada sobre a tabela oficial de 37 jogos seguindo os critérios de desempate da CBF.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
 </html>

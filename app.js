@@ -1,964 +1,1349 @@
-(() => {
-  // =========================================================================
-  // 📀 CATÁLOGO DE VINIS (Capas, Contracapas e Selos Centrais Reais)
-  // =========================================================================
-  const ALBUMS = [
-    {
-      id: "dark-side",
-      title: "The Dark Side of the Moon",
-      artist: "Pink Floyd",
-      year: "1973",
-      eraTag: "1973 • PROGRESSIVE ROCK",
-      category: "70s-80s",
-      catNum: "SHVL 804",
-      studio: "Harvest Records",
-      vibe: "floyd",
-      vinylStyle: "classic-black",
-      frontImg: "assets/covers/dark-side-front.jpg",
-      backImg: "assets/covers/dark-side-back.jpg",
-      labelImg: "assets/covers/dark-side-label.jpg",
-      notes: "Obra-prima lançada em março de 1973, gravada no Abbey Road Studios. A arte icônica do estúdio Hipgnosis traz o prisma dispersando a luz na capa frontal e convergindo o espectro na contracapa.",
-      tracks: [
-        "Speak to Me / Breathe",
-        "On the Run",
-        "Time",
-        "The Great Gig in the Sky",
-        "Money",
-        "Us and Them",
-        "Any Colour You Like",
-        "Brain Damage",
-        "Eclipse"
-      ]
-    },
-    {
-      id: "wish-you-were-here",
-      title: "Wish You Were Here",
-      artist: "Pink Floyd",
-      year: "1975",
-      eraTag: "1975 • PROGRESSIVE ROCK",
-      category: "70s-80s",
-      catNum: "SHVL 814",
-      studio: "Harvest Records",
-      vibe: "gold",
-      vinylStyle: "classic-black",
-      frontImg: "assets/covers/wish-you-were-here-front.jpg",
-      backImg: "assets/covers/wish-you-were-here-back.jpg",
-      labelImg: "assets/covers/wish-you-were-here-label.jpg",
-      notes: "Nono álbum de estúdio do Pink Floyd (1975), marcado pelas suítes de 'Shine On You Crazy Diamond' em tributo a Syd Barrett e pela fotografia surrealista de Storm Thorgerson.",
-      tracks: [
-        "Shine On You Crazy Diamond (I–V)",
-        "Welcome to the Machine",
-        "Have a Cigar",
-        "Wish You Were Here",
-        "Shine On You Crazy Diamond (VI–IX)"
-      ]
-    },
-    {
-      id: "led-zep-iv",
-      title: "Led Zeppelin IV",
-      artist: "Led Zeppelin",
-      year: "1971",
-      eraTag: "1971 • 70s HARD ROCK",
-      category: "70s-80s",
-      catNum: "SD 7208",
-      studio: "Atlantic Records",
-      vibe: "zeppelin",
-      vinylStyle: "classic-black",
-      frontImg: "assets/covers/led-zep-iv-front.jpg",
-      backImg: "assets/covers/led-zep-iv-back.jpg",
-      labelImg: "assets/covers/led-zep-iv-label.jpg",
-      notes: "Lançado em novembro de 1971 sem título impresso na capa, representado pelos quatro símbolos escolhidos por Jimmy Page, Robert Plant, John Paul Jones e John Bonham.",
-      tracks: [
-        "Black Dog",
-        "Rock and Roll",
-        "The Battle of Evermore",
-        "Stairway to Heaven",
-        "Misty Mountain Hop",
-        "Four Sticks",
-        "Going to California",
-        "When the Levee Breaks"
-      ]
-    },
-    {
-      id: "back-in-black",
-      title: "Back in Black",
-      artist: "AC/DC",
-      year: "1980",
-      eraTag: "1980 • 80s HARD ROCK",
-      category: "70s-80s",
-      catNum: "SD 16018",
-      studio: "Atlantic Records",
-      vibe: "gold",
-      vinylStyle: "classic-black",
-      frontImg: "assets/covers/back-in-black-front.jpg",
-      backImg: "assets/covers/back-in-black-back.jpg",
-      labelImg: "assets/covers/back-in-black-label.jpg",
-      notes: "Um dos maiores marcos da história do rock (1980), concebido com capa totalmente preta em homenagem a Bon Scott e eternizado pelos riffs dos irmãos Young.",
-      tracks: [
-        "Hells Bells",
-        "Shoot to Thrill",
-        "What Do You Do for Money Honey",
-        "Given the Dog a Bone",
-        "Let Me Put My Love Into You",
-        "Back in Black",
-        "You Shook Me All Night Long",
-        "Have a Drink on Me",
-        "Rock and Roll Ain't Noise Pollution"
-      ]
-    },
-    {
-      id: "slipknot-1999",
-      title: "Slipknot (1999)",
-      artist: "Slipknot",
-      year: "1999",
-      eraTag: "1999 • NU / GROOVE METAL",
-      category: "metal",
-      catNum: "RR 8655-1",
-      studio: "Roadrunner Records",
-      vibe: "slipknot",
-      vinylStyle: "crimson-splatter",
-      frontImg: "assets/covers/slipknot-1999-front.jpg",
-      backImg: "assets/covers/slipknot-1999-back.jpg",
-      labelImg: "assets/covers/slipknot-1999-label.jpg",
-      notes: "Álbum de estreia homônimo de 1999 produzido por Ross Robinson, que redefiniu o metal do fim dos anos 90 com percussão brutal, samplers e agressividade crua.",
-      tracks: [
-        "742617000027",
-        "(sic)",
-        "Eyeless",
-        "Wait and Bleed",
-        "Surfacing",
-        "Spit It Out",
-        "Tattered & Torn",
-        "Frail Limb Nursery / Purity",
-        "Liberate",
-        "Prosthetics"
-      ]
-    },
-    {
-      id: "slipknot-iowa",
-      title: "Iowa",
-      artist: "Slipknot",
-      year: "2001",
-      eraTag: "2001 • EXTREME METAL",
-      category: "metal",
-      catNum: "RR 8555-1",
-      studio: "Roadrunner Records",
-      vibe: "slipknot",
-      vinylStyle: "crimson-splatter",
-      frontImg: "assets/covers/slipknot-iowa-front.jpg",
-      backImg: "assets/covers/slipknot-iowa-back.jpg",
-      labelImg: "assets/covers/slipknot-iowa-label.jpg",
-      notes: "Segundo álbum de estúdio do Slipknot (2001), amplamente considerado o capítulo mais denso, técnico e feroz da discografia da banda.",
-      tracks: [
-        "(515)",
-        "People = Shit",
-        "Disasterpiece",
-        "My Plague",
-        "Everything Ends",
-        "The Heretic Anthem",
-        "Gently",
-        "Left Behind",
-        "The Shape",
-        "I Am Hated",
-        "Skin Ticket",
-        "New Abortion",
-        "Metabolic",
-        "Iowa"
-      ]
-    },
-    {
-      id: "slipknot-vol3",
-      title: "Vol. 3: (The Subliminal Verses)",
-      artist: "Slipknot",
-      year: "2004",
-      eraTag: "2004 • ALTERNATIVE METAL",
-      category: "metal",
-      catNum: "RR 8388-1",
-      studio: "Roadrunner Records",
-      vibe: "slipknot",
-      vinylStyle: "amber-gold",
-      frontImg: "assets/covers/slipknot-vol3-front.jpg",
-      backImg: "assets/covers/slipknot-vol3-back.jpg",
-      labelImg: "assets/covers/slipknot-vol3-label.jpg",
-      notes: "Gravado na histórica mansão The Mansion em Los Angeles com Rick Rubin (2004), unindo peso extremo com arranjos melódicos e acústicos.",
-      tracks: [
-        "Prelude 3.0",
-        "The Blister Exists",
-        "Three Nil",
-        "Duality",
-        "Opium of the People",
-        "Circle",
-        "Welcome",
-        "Vermilion",
-        "Pulse of the Maggots",
-        "Before I Forget",
-        "Vermilion Pt. 2",
-        "The Nameless"
-      ]
-    },
-    {
-      id: "a7x-nightmare",
-      title: "Nightmare",
-      artist: "Avenged Sevenfold",
-      year: "2010",
-      eraTag: "2010 • HEAVY METAL",
-      category: "metal",
-      catNum: "WB 524984",
-      studio: "Warner Bros. Records",
-      vibe: "a7x",
-      vinylStyle: "smoke-silver",
-      frontImg: "assets/covers/a7x-nightmare-front.jpg",
-      backImg: "assets/covers/a7x-nightmare-back.jpg",
-      labelImg: "assets/covers/a7x-nightmare-label.jpg",
-      notes: "Quinto álbum de estúdio do Avenged Sevenfold (2010), dedicado à memória do baterista Jimmy 'The Rev' Sullivan e gravado com Mike Portnoy.",
-      tracks: [
-        "Nightmare",
-        "Welcome to the Family",
-        "Danger Line",
-        "Buried Alive",
-        "Natural Born Killer",
-        "So Far Away",
-        "God Hates Us",
-        "Tonight the World Dies",
-        "Fiction",
-        "Save Me"
-      ]
-    }
-  ];
+(function (global) {
+  "use strict";
 
-  // =========================================================================
-  // ELEMENTOS DO DOM
-  // =========================================================================
-  const html = document.documentElement;
-  const preloader = document.getElementById("preloader");
-  const preloaderFill = document.getElementById("preloader-fill");
-  const stage = document.getElementById("stage-3d");
-  const rigFloatWrapper = document.getElementById("rig-float-wrapper");
-  const rig = document.getElementById("rig-3d");
-  const emptyTurntable = document.getElementById("empty-turntable");
-  const activeRecordGroup = document.getElementById("active-record-group");
-  const exhibitControls = document.getElementById("exhibit-controls");
-  const vinylDisc = document.getElementById("vinyl-disc");
-  const vinylSheen = document.getElementById("vinyl-sheen");
-  const vinylLabelImg = document.getElementById("vinyl-label-img");
-  const glare = document.getElementById("sleeve-glare");
-  const crateGrid = document.getElementById("crate-grid");
-  const plaqueAnim = document.getElementById("plaque-anim");
-
-  const exhibitIndexEl = document.getElementById("exhibit-index");
-  const eraTagEl = document.getElementById("active-era-tag");
-  const catNumEl = document.getElementById("active-cat-num");
-  const specStudioEl = document.getElementById("spec-studio");
-  const titleEl = document.getElementById("active-album-title");
-  const artistEl = document.getElementById("active-album-artist");
-  const notesEl = document.getElementById("active-album-notes");
-  const plaqueSpecs = document.getElementById("plaque-specs");
-  const plaqueTracksWrap = document.getElementById("plaque-tracks-wrap");
-  const emptyStateCta = document.getElementById("empty-state-cta");
-
-  const artContainer = document.getElementById("sleeve-art-container");
-  const backImgEl = document.getElementById("sleeve-back-img");
-  const spineText = document.getElementById("spine-text");
-  const backTracklist = document.getElementById("back-tracklist");
-
-  const btnToggleVinyl = document.getElementById("btn-toggle-vinyl");
-  const btnVinylLabel = document.getElementById("btn-vinyl-label");
-  const btnFlipSleeve = document.getElementById("btn-flip-sleeve");
-  const btnResetAngle = document.getElementById("btn-reset-angle");
-  const btnEjectAlbum = document.getElementById("btn-eject-album");
-  const btnPrevAlbum = document.getElementById("btn-prev-album");
-  const btnNextAlbum = document.getElementById("btn-next-album");
-
-  // Começa em -1 (Vitrola vazia!)
-  let activeIdx = -1;
-  let isVinylOut = false;
-  let isFlipped = false;
-  let isDragging = false;
-  let isSwitching = false;
-  let rotX = 12;
-  let rotY = -14;
-
-  // =========================================================================
-  // 0. TELA DE LOADING CÊNICA
-  // =========================================================================
-  function runPreloader() {
-    const urls = [];
-    ALBUMS.forEach((a) => {
-      urls.push(a.frontImg, a.backImg, a.labelImg);
-    });
-
-    let loaded = 0;
-    const total = urls.length;
-    const minDisplayMs = 850;
-    const startTime = performance.now();
-
-    function finishLoading() {
-      const elapsed = performance.now() - startTime;
-      const wait = Math.max(0, minDisplayMs - elapsed);
-      setTimeout(() => {
-        preloader?.classList.add("is-hidden");
-        document.body.classList.remove("is-loading");
-        document.body.classList.add("is-ready");
-      }, wait);
-    }
-
-    urls.forEach((src) => {
-      const img = new Image();
-      img.onload = img.onerror = () => {
-        loaded++;
-        const pct = Math.min(100, Math.round((loaded / total) * 100));
-        if (preloaderFill) preloaderFill.style.width = `${pct}%`;
-        if (loaded >= total) finishLoading();
-      };
-      img.src = src;
-    });
-
-    setTimeout(finishLoading, 2800);
+  const DATA = global.BR2026_DATA;
+  if (!DATA) {
+    throw new Error("BR2026_DATA não encontrado. Verifique o carregamento de data.js.");
   }
 
-  // =========================================================================
-  // 1. ESTADO DE VITROLA VAZIA E TRANSIÇÃO PARA UM ÁLBUM
-  // =========================================================================
-  function setEmptyTurntableState() {
-    activeIdx = -1;
-    html.setAttribute("data-vibe", "gold");
-    rig.classList.add("is-empty");
-    rig.classList.remove("vinyl-out", "flipped");
-    isVinylOut = false;
-    isFlipped = false;
-
-    emptyTurntable?.removeAttribute("hidden");
-    activeRecordGroup?.setAttribute("hidden", "");
-    exhibitControls?.setAttribute("hidden", "");
-    plaqueSpecs?.setAttribute("hidden", "");
-    plaqueTracksWrap?.setAttribute("hidden", "");
-    emptyStateCta?.removeAttribute("hidden");
-
-    const totStr = String(ALBUMS.length).padStart(2, "0");
-    if (exhibitIndexEl) exhibitIndexEl.textContent = `— / ${totStr}`;
-    eraTagEl.textContent = "EM ESPERA • 33⅓ RPM";
-    titleEl.textContent = "Vitrola em Espera";
-    artistEl.textContent = "Nenhum disco no prato";
-    notesEl.textContent =
-      "Escolha um dos discos abaixo para colocá-lo no prato e inspecionar a capa, a contracapa e o vinil em 3D.";
-
-    document.querySelectorAll(".crate-card").forEach((card) => {
-      card.classList.remove("active");
-    });
-  }
-
-  function applyAlbumData(found, idx) {
-    rig.classList.remove("is-empty");
-    emptyTurntable?.setAttribute("hidden", "");
-    activeRecordGroup?.removeAttribute("hidden");
-    exhibitControls?.removeAttribute("hidden");
-    plaqueSpecs?.removeAttribute("hidden");
-    plaqueTracksWrap?.removeAttribute("hidden");
-    emptyStateCta?.setAttribute("hidden", "");
-
-    html.setAttribute("data-vibe", found.vibe || "gold");
-    if (exhibitIndexEl) {
-      const numStr = String(idx + 1).padStart(2, "0");
-      const totStr = String(ALBUMS.length).padStart(2, "0");
-      exhibitIndexEl.textContent = `${numStr} / ${totStr}`;
-    }
-
-    eraTagEl.textContent = found.eraTag;
-    catNumEl.textContent = found.catNum;
-    if (specStudioEl) specStudioEl.textContent = found.studio;
-    titleEl.textContent = found.title;
-    artistEl.textContent = found.artist;
-    notesEl.textContent = found.notes;
-
-    artContainer.innerHTML = `<img src="${found.frontImg}" alt="Capa de ${found.title} - ${found.artist}" draggable="false">`;
-    if (backImgEl) {
-      backImgEl.src = found.backImg;
-      backImgEl.alt = `Contracapa de ${found.title} - ${found.artist}`;
-    }
-    if (vinylLabelImg) {
-      vinylLabelImg.src = found.labelImg;
-      vinylLabelImg.alt = `Selo central de ${found.title}`;
-    }
-
-    spineText.textContent = `${found.artist.toUpperCase()} — ${found.title.toUpperCase()}`;
-    backTracklist.innerHTML = found.tracks.map((t) => `<li>${t}</li>`).join("");
-    vinylDisc.setAttribute("data-vinyl-style", found.vinylStyle || "classic-black");
-
-    document.querySelectorAll(".crate-card").forEach((card) => {
-      card.classList.toggle("active", card.getAttribute("data-album-id") === found.id);
-    });
-  }
-
-  function selectAlbumByIndex(idx) {
-    const nextIdx = (idx + ALBUMS.length) % ALBUMS.length;
-    const found = ALBUMS[nextIdx];
-
-    if (isSwitching || nextIdx === activeIdx) return;
-    isSwitching = true;
-    activeIdx = nextIdx;
-
-    setVinylOut(false);
-    isFlipped = false;
-    rig.classList.remove("flipped");
-    rigFloatWrapper?.classList.add("is-switching-out");
-    plaqueAnim?.classList.add("is-fading-out");
-
-    setTimeout(() => {
-      applyAlbumData(found, activeIdx);
-      rotX = 5;
-      rotY = -14;
-      updateRigTransform();
-      rigFloatWrapper?.classList.remove("is-switching-out");
-      plaqueAnim?.classList.remove("is-fading-out");
-
-      setTimeout(() => {
-        setVinylOut(true);
-        isSwitching = false;
-      }, 220);
-    }, 340);
-  }
-
-  function ejectToEmptyTurntable() {
-    if (isSwitching || activeIdx === -1) return;
-    isSwitching = true;
-    setVinylOut(false);
-    rigFloatWrapper?.classList.add("is-switching-out");
-    plaqueAnim?.classList.add("is-fading-out");
-
-    setTimeout(() => {
-      setEmptyTurntableState();
-      rotX = 12;
-      rotY = -14;
-      updateRigTransform();
-      rigFloatWrapper?.classList.remove("is-switching-out");
-      plaqueAnim?.classList.remove("is-fading-out");
-      isSwitching = false;
-    }, 340);
-  }
-
-  function selectAlbum(albumId) {
-    const idx = ALBUMS.findIndex((a) => a.id === albumId);
-    if (idx !== -1) selectAlbumByIndex(idx);
-  }
-
-  function setVinylOut(outState) {
-    isVinylOut = outState;
-    rig.classList.toggle("vinyl-out", isVinylOut);
-    vinylDisc.classList.toggle("spinning", isVinylOut);
-    btnVinylLabel.textContent = isVinylOut
-      ? "Guardar Disco"
-      : "Retirar Disco";
-  }
-
-  function toggleFlip() {
-    if (activeIdx === -1) return;
-    isFlipped = !isFlipped;
-    rig.classList.toggle("flipped", isFlipped);
-  }
-
-  function updateRigTransform() {
-    rig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    if (glare) {
-      const glarePos = 50 + rotY * 1.4;
-      glare.style.background = `linear-gradient(${125 + rotY}deg, rgba(255,255,255,0.2) 0%, transparent ${Math.max(25, Math.min(75, glarePos))}%, rgba(0,0,0,0.4) 100%)`;
-    }
-    if (vinylSheen) {
-      const sheenDeg = Math.round(38 + rotY * 0.65 - rotX * 0.35);
-      vinylSheen.style.setProperty("--sheen-angle", `${sheenDeg}deg`);
-    }
-  }
-
-  // =========================================================================
-  // 2. INTERAÇÃO 3D COM O MOUSE / TOQUE NO PALCO (Suave em Desktop e iPhone)
-  // =========================================================================
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let dragStartRotX = 12;
-  let dragStartRotY = -14;
-  let hasDragged = false;
-
-  stage?.addEventListener("pointerdown", (e) => {
-    if (e.target.closest("button, a, .tt-power-led, .tt-tonearm-assembly, .tt-spindle-pin, .tt-plinth-badge, #vinyl-center-label, .sleeve-spine")) {
-      return;
-    }
-    isDragging = true;
-    hasDragged = false;
-    dragStartX = e.clientX;
-    dragStartY = e.clientY;
-    dragStartRotX = rotX;
-    dragStartRotY = rotY;
-    rig.classList.remove("Smooth-transition");
-    if (e.pointerType !== "touch") {
-      try { stage.setPointerCapture(e.pointerId); } catch (_) {}
-    }
-  });
-
-  stage?.addEventListener("pointermove", (e) => {
-    const baseRotX = activeIdx === -1 ? 12 : 5;
-
-    if (isDragging) {
-      const dx = e.clientX - dragStartX;
-      const dy = e.clientY - dragStartY;
-      if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
-        hasDragged = true;
-      }
-      const sensitivity = e.pointerType === "touch" ? 0.32 : 0.26;
-      rotY = Math.max(-42, Math.min(42, dragStartRotY + dx * sensitivity));
-      rotX = Math.max(-24, Math.min(28, dragStartRotX - dy * (sensitivity * 0.75)));
-      updateRigTransform();
-      return;
-    }
-
-    // Hover suave apenas para mouse em desktop
-    if (e.pointerType === "mouse") {
-      const rect = stage.getBoundingClientRect();
-      const normX = (e.clientX - rect.left) / rect.width - 0.5;
-      const normY = (e.clientY - rect.top) / rect.height - 0.5;
-      rotY = -12 + normX * 22;
-      rotX = baseRotX - normY * 16;
-      updateRigTransform();
-    }
-  });
-
-  function endStageDrag(e) {
-    if (!isDragging) return;
-    isDragging = false;
-
-    // No celular, um toque rápido no álbum retira ou guarda o vinil suavemente
-    if (e && e.pointerType === "touch" && !hasDragged && activeIdx !== -1) {
-      if (!e.target.closest("button, a, .tt-power-led, .tt-tonearm-assembly, .tt-spindle-pin, .tt-plinth-badge, #vinyl-center-label, .sleeve-spine")) {
-        setVinylOut(!isVinylOut);
-      }
-    }
-  }
-
-  stage?.addEventListener("pointerup", endStageDrag);
-  stage?.addEventListener("pointercancel", () => {
-    isDragging = false;
-  });
-
-  stage?.addEventListener("pointerleave", (e) => {
-    if (!isDragging && e.pointerType === "mouse") {
-      rig.classList.add("Smooth-transition");
-      rotX = activeIdx === -1 ? 12 : 5;
-      rotY = -14;
-      updateRigTransform();
-    }
-  });
-
-  stage?.addEventListener("dblclick", (e) => {
-    if (e.target.closest("button, a") || activeIdx === -1) return;
-    setVinylOut(!isVinylOut);
-  });
-
-  btnToggleVinyl?.addEventListener("click", () => setVinylOut(!isVinylOut));
-  btnFlipSleeve?.addEventListener("click", toggleFlip);
-  btnResetAngle?.addEventListener("click", () => {
-    rig.classList.add("Smooth-transition");
-    isFlipped = false;
-    rig.classList.remove("flipped");
-    rotX = activeIdx === -1 ? 12 : 5;
-    rotY = -14;
-    updateRigTransform();
-  });
-  btnEjectAlbum?.addEventListener("click", ejectToEmptyTurntable);
-
-  btnPrevAlbum?.addEventListener("click", () => {
-    if (activeIdx === -1) selectAlbumByIndex(ALBUMS.length - 1);
-    else selectAlbumByIndex(activeIdx - 1);
-  });
-  btnNextAlbum?.addEventListener("click", () => {
-    if (activeIdx === -1) selectAlbumByIndex(0);
-    else selectAlbumByIndex(activeIdx + 1);
-  });
-
-  // =========================================================================
-  // 3. MONTAR A GRADE DE DISCOS COM REVEAL NO SCROLL
-  // =========================================================================
-  function renderCrate() {
-    if (!crateGrid) return;
-
-    crateGrid.innerHTML = ALBUMS.map(
-      (album, i) => `
-        <article
-          class="crate-card"
-          data-album-id="${album.id}"
-          style="transition-delay: ${(i % 4) * 85}ms"
-        >
-          <div class="mini-record-wrap">
-            <div class="mini-vinyl">
-              <div class="mini-vinyl-label">
-                <img src="${album.labelImg}" alt="" loading="lazy" draggable="false">
-              </div>
-            </div>
-            <div class="mini-sleeve">
-              <img src="${album.frontImg}" alt="${album.title}" loading="lazy" draggable="false">
-            </div>
-          </div>
-          <div class="crate-meta">
-            <span class="crate-year">${album.eraTag}</span>
-            <h3 class="crate-title">${album.title}</h3>
-            <span class="crate-artist">${album.artist}</span>
-          </div>
-        </article>
-      `
-    ).join("");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    crateGrid.querySelectorAll(".crate-card").forEach((card) => {
-      observer.observe(card);
-      card.addEventListener("click", () => {
-        const id = card.getAttribute("data-album-id");
-        selectAlbum(id);
-        document.getElementById("exposicao")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    });
-  }
-
-  // Copiar usuário do Discord
-  const toast = document.getElementById("cheat-toast");
-  const toastDesc = document.getElementById("cheat-toast-desc");
-  const discordRow = document.querySelector("[data-copy-discord]");
-  let toastTimer = null;
-
-  function showToast(msg, duration = 2600) {
-    if (!toast || !toastDesc) return;
-    toastDesc.textContent = msg;
-    toast.removeAttribute("hidden");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.setAttribute("hidden", ""), duration);
-  }
-
-  discordRow?.addEventListener("click", (e) => {
-    e.preventDefault();
-    const user = discordRow.getAttribute("data-copy-discord");
-    navigator.clipboard?.writeText(user);
-    showToast(`Discord copiado: ${user}`);
-  });
-
-  // =========================================================================
-  // 4. SINTETIZADOR WEB AUDIO API & EASTER EGGS 100% SILENCIOSOS (SEM TOAST)
-  // =========================================================================
-  let audioCtx = null;
-  let crackleNode = null;
-  let crackleGain = null;
-
-  function getAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
-    if (audioCtx && audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
-
-  // Efeito sonoro de clique mecânico analógico / botão de vitrola
-  function playMechanicalClick(pitch = 160) {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(pitch, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.065);
-    gain.gain.setValueAtTime(0.18, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.065);
-    osc.connect(gain).connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.07);
-  }
-
-  // Acorde atmosférico por banda/álbum ou modo secreto
-  function playSynthChord(freqs, duration = 1.4, wave = "sine") {
-    const ctx = getAudio();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    freqs.forEach((f, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = wave;
-      osc.frequency.setValueAtTime(f, now + idx * 0.04);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.045, now + 0.08 + idx * 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now + idx * 0.04);
-      osc.stop(now + duration + 0.05);
-    });
-  }
-
-  // Chiado contínuo de agulha no vinil (Vinyl Crackle)
-  function toggleVinylCrackle(forceState) {
-    const ctx = getAudio();
-    if (!ctx) return false;
-
-    const shouldPlay = typeof forceState === "boolean" ? forceState : !crackleNode;
-    if (!shouldPlay) {
-      if (crackleNode) {
-        try { crackleNode.stop(); } catch (_) {}
-        crackleNode.disconnect();
-        crackleNode = null;
-      }
-      return false;
-    }
-
-    if (crackleNode) return true;
-    const bufferSize = ctx.sampleRate * 3;
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      const r = Math.random();
-      data[i] = (Math.random() * 2 - 1) * 0.012 + (r > 0.9985 ? (Math.random() * 2 - 1) * 0.22 : 0);
-    }
-
-    const source = ctx.createBufferSource();
-    source.buffer = buffer;
-    source.loop = true;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = "bandpass";
-    filter.frequency.value = 1900;
-    filter.Q.value = 0.7;
-
-    crackleGain = ctx.createGain();
-    crackleGain.gain.value = 0.35;
-
-    source.connect(filter).connect(crackleGain).connect(ctx.destination);
-    source.start();
-    crackleNode = source;
-    return true;
-  }
-
-  // --- A. OS 4 PARAFUSOS NOS CANTOS DA TELA ---
-  const cornerTL = document.getElementById("egg-corner-tl");
-  const cornerTR = document.getElementById("egg-corner-tr");
-  const cornerBL = document.getElementById("egg-corner-bl");
-  const cornerBR = document.getElementById("egg-corner-br");
-
-  const SPEEDS = [
-    { label: "33⅓ RPM", dur: "2.6s", pitch: 220 },
-    { label: "45 RPM", dur: "1.65s", pitch: 310 },
-    { label: "78 RPM", dur: "0.88s", pitch: 480 }
-  ];
-  let speedIdx = 0;
-  let isReversed = false;
-
-  // Canto Superior Esquerdo: Espectro de Prisma / Luz Negra (Dark Side)
-  cornerTL?.addEventListener("click", () => {
-    const active = document.body.classList.toggle("egg-prism-mode");
-    cornerTL.classList.toggle("is-active", active);
-    playSynthChord(active ? [293.66, 369.99, 440, 554.37, 659.25] : [329.63, 246.94], 1.6, "triangle");
-  });
-
-  // Canto Superior Direito: Tempestade de Brasas (Wish You Were Here / Iowa)
-  cornerTR?.addEventListener("click", () => {
-    const active = document.body.classList.toggle("egg-ember-mode");
-    cornerTR.classList.toggle("is-active", active);
-    playSynthChord(active ? [146.83, 220, 293.66, 349.23] : [220, 146.83], 1.5, "sawtooth");
-  });
-
-  // Canto Inferior Esquerdo: Ciclar Rotação do Motor (33⅓ -> 45 -> 78 RPM)
-  function cycleTurntableSpeed() {
-    speedIdx = (speedIdx + 1) % SPEEDS.length;
-    const sp = SPEEDS[speedIdx];
-    document.documentElement.style.setProperty("--rpm-duration", sp.dur);
-    cornerBL?.classList.toggle("is-active", speedIdx !== 0);
-    playMechanicalClick(sp.pitch);
-
-    if (activeIdx === -1) {
-      eraTagEl.textContent = `EM ESPERA • ${sp.label}`;
-    } else if (activeIdx === 99) {
-      eraTagEl.textContent = `ACETATE • ${sp.label}`;
-    } else {
-      const baseEra = ALBUMS[activeIdx]?.eraTag || "LP";
-      eraTagEl.textContent = speedIdx === 0 ? baseEra : `${baseEra} • ${sp.label}`;
-    }
-  }
-
-  cornerBL?.addEventListener("click", cycleTurntableSpeed);
-  eraTagEl?.addEventListener("click", cycleTurntableSpeed);
-
-  // Canto Inferior Direito: Sala Escura / Lanterna (Flashlight Mode)
-  cornerBR?.addEventListener("click", () => {
-    const active = document.body.classList.toggle("egg-flashlight-mode");
-    cornerBR.classList.toggle("is-active", active);
-    playMechanicalClick(active ? 95 : 210);
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (document.body.classList.contains("egg-flashlight-mode")) {
-      document.documentElement.style.setProperty("--fx-x", `${e.clientX}px`);
-      document.documentElement.style.setProperty("--fx-y", `${e.clientY}px`);
-    }
-  });
-
-  // --- B. COMPONENTES FÍSICOS DA VITROLA E DO VINIL ---
-  const ttPlatter = document.querySelector(".tt-platter");
-  const ttPowerLed = document.querySelector(".tt-power-led");
-  const ttTonearm = document.querySelector(".tt-tonearm-assembly");
-  const ttSpindle = document.querySelector(".tt-spindle-pin");
-  const ttBadge = document.querySelector(".tt-plinth-badge");
-  const vinylCenterLabel = document.getElementById("vinyl-center-label");
-
-  // Clicar no LED da vitrola vazia: Liga o motor do prato em alta rotação estroboscópica
-  ttPowerLed?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const spinning = ttPlatter?.classList.toggle("is-spinning");
-    ttPowerLed.classList.toggle("is-overdrive", Boolean(spinning));
-    playMechanicalClick(spinning ? 280 : 110);
-  });
-
-  // Clicar no braço da agulha (Tonearm): move o braço para o prato e ativa o chiado real de vinil
-  ttTonearm?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const playing = ttTonearm.classList.toggle("is-playing");
-    if (playing && ttPlatter && !ttPlatter.classList.contains("is-spinning")) {
-      ttPlatter.classList.add("is-spinning");
-      ttPowerLed?.classList.add("is-overdrive");
-    }
-    toggleVinylCrackle(playing);
-    playMechanicalClick(playing ? 240 : 150);
-  });
-
-  // Clicar no pino central da vitrola ou no selo central do vinil: Backmasking (Giro Reverso!)
-  function toggleBackmasking(e) {
-    e.stopPropagation();
-    isReversed = !isReversed;
-    vinylDisc?.classList.toggle("reverse-spin", isReversed);
-    ttPlatter?.classList.toggle("reverse-spin", isReversed);
-    playSynthChord(isReversed ? [440, 392, 311.13, 233.08] : [233.08, 311.13, 392, 440], 1.2, "triangle");
-  }
-
-  ttSpindle?.addEventListener("click", toggleBackmasking);
-  vinylCenterLabel?.addEventListener("click", toggleBackmasking);
-
-  // Clicar na inscrição "JERRYSCRIPT // DIRECT DRIVE" na base da vitrola: Chiado analógico
-  ttBadge?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    toggleVinylCrackle();
-    playMechanicalClick(320);
-  });
-
-  // --- C. CABEÇALHO, PLACA, LOMBADA, FAIXAS E RODAPÉ ---
-  const eggCrest = document.getElementById("egg-crest");
-  const brandLink = document.getElementById("museum-brand-link");
-  const sleeveSpine = document.querySelector(".sleeve-spine");
-  const footerTitle = document.querySelector(".footer-title");
-
-  // Clicar no brasão "JS" no topo: gira como moeda e sorteia um disco na vitrola
-  brandLink?.addEventListener("click", (e) => {
-    e.preventDefault();
-    eggCrest?.classList.remove("spin-coin");
-    void eggCrest?.offsetWidth;
-    eggCrest?.classList.add("spin-coin");
-
-    let rnd = Math.floor(Math.random() * ALBUMS.length);
-    if (rnd === activeIdx) rnd = (rnd + 1) % ALBUMS.length;
-    playSynthChord([329.63, 440, 554.37, 659.25], 1.1, "sine");
-    selectAlbumByIndex(rnd);
-  });
-
-  // Clicar no contador "— / 08" ou "01 / 08": Desbloqueia o Disco Fantasma #09 (Test Pressing Dourado)
-  exhibitIndexEl?.addEventListener("click", () => {
-    isSwitching = false;
-    activeIdx = 99;
-    rig.classList.remove("is-empty", "flipped");
-    emptyTurntable?.setAttribute("hidden", "");
-    activeRecordGroup?.removeAttribute("hidden");
-    exhibitControls?.removeAttribute("hidden");
-    plaqueSpecs?.removeAttribute("hidden");
-    plaqueTracksWrap?.removeAttribute("hidden");
-    emptyStateCta?.setAttribute("hidden", "");
-
-    html.setAttribute("data-vibe", "gold");
-    exhibitIndexEl.textContent = "09 / 08";
-    eraTagEl.textContent = "ACETATE • WHITE LABEL TEST PRESSING";
-    titleEl.textContent = "Unreleased Acetate #00";
-    artistEl.textContent = "JerryScript // Master Dubplate";
-    specStudioEl.textContent = "Abbey Road Mastering";
-    catNumEl.textContent = "JS-000-TP";
-    catNumEl.classList.remove("is-etched");
-    notesEl.textContent =
-      "Prensagem secreta de teste em acetato dourado translúcido. Corte direto no torno Neumann VMS-70 sem compressão.";
-    vinylDisc.setAttribute("data-vinyl-style", "test-pressing-gold");
-    backTracklist.innerHTML = [
-      "Side A — Midnight Carrier Wave",
-      "Side A — Subliminal Static (432 Hz)",
-      "Side B — Ghost in the Runout Groove",
-      "Side B — Locked Groove (Infinite Loop)"
-    ].map((t) => `<li>${t}</li>`).join("");
-
-    setVinylOut(true);
-    playSynthChord([220, 277.18, 329.63, 440, 554.37], 1.9, "triangle");
-  });
-
-  // Clicar no Código de Catálogo ou na Lombada: Alterna silenciosamente para a inscrição da matriz (Deadwax)
-  const DEADWAX_ETCHINGS = {
-    "dark-side": "SHVL 804 A-2",
-    "wish-you-were-here": "SHVL 814 // SYD",
-    "led-zep-iv": "PORKY / PECKO",
-    "back-in-black": "MASTERDISK RL",
-    "slipknot-1999": "742617000027",
-    "slipknot-iowa": "515 // IOWA",
-    "slipknot-vol3": "9.0 // MANSION",
-    "a7x-nightmare": "foREVer // REV"
+  const ESPN_PRIMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates=20261202";
+  const ESPN_FALLBACK_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard";
+  const POLL_INTERVAL_MS = 15000;
+
+  const teamBaseMap = new Map(DATA.PRE_ROUND_38_STANDINGS.map((t) => [t.id, t]));
+  const fixtureMap = new Map(DATA.ROUND_38_FIXTURES.map((f) => [f.key, f]));
+
+  const state = {
+    mode: "live", // "live" | "simulator"
+    simTreatAsFinal: false,
+    activePresetId: null,
+    tableFilter: "z4", // "z4" | "all"
+    showOtherMatches: false,
+    soundEnabled: false,
+    isFetching: false,
+    lastSuccessAt: null,
+    lastError: null,
+    nextPollAt: Date.now() + POLL_INTERVAL_MS,
+    liveMatches: createInitialMatches(),
+    simMatches: createInitialMatches("sim"),
+    previousGoalKeys: new Set(),
+    hasBootstrappedLive: false,
+    toasts: []
   };
 
-  function revealDeadwax() {
-    if (!catNumEl) return;
-    const current = ALBUMS[activeIdx];
-    const normalCat = current ? current.catNum : "JS-000-TP";
-    const etchedCat = current ? DEADWAX_ETCHINGS[current.id] : "VMS-70 MASTER";
-    const isNowEtched = catNumEl.classList.toggle("is-etched");
-    catNumEl.textContent = isNowEtched ? etchedCat : normalCat;
-    playMechanicalClick(isNowEtched ? 380 : 210);
+  let pollTimerId = null;
+  let tickTimerId = null;
+  let audioCtx = null;
+
+  function createInitialMatches(mode) {
+    const map = {};
+    for (const fix of DATA.ROUND_38_FIXTURES) {
+      map[fix.key] = {
+        key: fix.key,
+        espnEventId: null,
+        homeId: fix.homeId,
+        awayId: fix.awayId,
+        homeScore: 0,
+        awayScore: 0,
+        state: mode === "sim" ? "in" : "pre",
+        statusName: mode === "sim" ? "SIMULATED" : "STATUS_SCHEDULED",
+        displayClock: mode === "sim" ? "SIM" : "21:30",
+        venue: fix.venue,
+        isKey: fix.isKey,
+        isCorinthians: fix.isCorinthians,
+        isDirectDuel: fix.isDirectDuel,
+        priority: fix.priority,
+        importanceLabel: fix.importanceLabel,
+        events: []
+      };
+    }
+    return map;
   }
 
-  catNumEl?.addEventListener("click", revealDeadwax);
-  sleeveSpine?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    revealDeadwax();
-  });
+  function cloneMatches(srcMap) {
+    const out = {};
+    for (const [k, v] of Object.entries(srcMap)) {
+      out[k] = { ...v, events: (v.events || []).map((e) => ({ ...e })) };
+    }
+    return out;
+  }
 
-  // Clicar em qualquer faixa da tracklist: toca uma ressonância harmônica + destaca a faixa
-  backTracklist?.addEventListener("click", (e) => {
-    const li = e.target.closest("li");
-    if (!li) return;
-    backTracklist.querySelectorAll("li").forEach((el) => el.classList.remove("is-playing-track"));
-    li.classList.add("is-playing-track");
+  function getActiveMatches() {
+    if (state.mode === "simulator") {
+      const cloned = cloneMatches(state.simMatches);
+      const targetState = state.simTreatAsFinal ? "post" : "in";
+      for (const m of Object.values(cloned)) {
+        m.state = targetState;
+        m.displayClock = state.simTreatAsFinal ? "FIM (SIM)" : "AO VIVO (SIM)";
+      }
+      return cloned;
+    }
+    return state.liveMatches;
+  }
 
-    const idx = Array.from(backTracklist.children).indexOf(li);
-    const scale = [196, 220, 246.94, 261.63, 293.66, 329.63, 392, 440, 493.88, 523.25];
-    const root = scale[idx % scale.length];
-    playSynthChord([root, root * 1.25, root * 1.5], 1.25, "triangle");
-    if (!isVinylOut) setVinylOut(true);
-  });
+  // ==========================
+  // ESPN LIVE FETCHING
+  // ==========================
+  async function fetchScoreboard() {
+    if (state.isFetching) return;
+    state.isFetching = true;
+    renderSyncStatus();
 
-  // Clicar em "jerryscript.me" no rodapé: Efeito Tape-Stop (desaceleração analógica e retomada)
-  footerTitle?.addEventListener("click", () => {
-    document.body.classList.add("egg-tape-stop");
-    playSynthChord([311.13, 233.08, 155.56, 98], 1.1, "sawtooth");
+    try {
+      let json = await fetchJsonNoPreflight(ESPN_PRIMARY_URL);
+      if (!json || !Array.isArray(json.events) || json.events.length === 0) {
+        json = await fetchJsonNoPreflight(ESPN_FALLBACK_URL);
+      }
+
+      if (!json || !Array.isArray(json.events)) {
+        throw new Error("Resposta inválida da API ESPN.");
+      }
+
+      const parsed = parseEspnEvents(json.events);
+      detectGoalAlerts(parsed);
+      state.liveMatches = parsed;
+      state.lastSuccessAt = new Date();
+      state.lastError = null;
+      state.hasBootstrappedLive = true;
+    } catch (err) {
+      state.lastError = err && err.message ? err.message : "Falha na conexão";
+    } finally {
+      state.isFetching = false;
+      state.nextPollAt = Date.now() + POLL_INTERVAL_MS;
+      renderAll();
+    }
+  }
+
+  async function fetchJsonNoPreflight(url) {
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+    return res.json();
+  }
+
+  function parseEspnEvents(events) {
+    const nextMap = createInitialMatches("live");
+
+    for (const ev of events) {
+      const comp = ev.competitions && ev.competitions[0];
+      if (!comp || !Array.isArray(comp.competitors)) continue;
+
+      const homeComp = comp.competitors.find((c) => c.homeAway === "home") || comp.competitors[0];
+      const awayComp = comp.competitors.find((c) => c.homeAway === "away") || comp.competitors[1];
+      if (!homeComp || !awayComp) continue;
+
+      const homeId = String(homeComp.id || (homeComp.team && homeComp.team.id) || "");
+      const awayId = String(awayComp.id || (awayComp.team && awayComp.team.id) || "");
+      const key = `${homeId}-${awayId}`;
+      const baseFix = fixtureMap.get(key);
+      if (!baseFix) continue;
+
+      const statusObj = comp.status || ev.status || {};
+      const statusType = statusObj.type || {};
+      const matchState = statusType.state || "pre"; // "pre" | "in" | "post"
+      const statusName = statusType.name || "STATUS_SCHEDULED";
+
+      let displayClock = "21:30";
+      if (matchState === "in") {
+        if (statusName === "STATUS_HALFTIME") {
+          displayClock = "INT";
+        } else {
+          displayClock = statusObj.displayClock || statusType.shortDetail || "AO VIVO";
+        }
+      } else if (matchState === "post") {
+        displayClock = "FIM";
+      }
+
+      const parsedDetails = parseMatchDetails(comp.details || [], homeId, awayId);
+
+      nextMap[key] = {
+        ...nextMap[key],
+        espnEventId: ev.id || null,
+        homeScore: parseInt(homeComp.score, 10) || 0,
+        awayScore: parseInt(awayComp.score, 10) || 0,
+        state: matchState,
+        statusName,
+        displayClock,
+        venue: (comp.venue && comp.venue.fullName) || baseFix.venue,
+        events: parsedDetails
+      };
+    }
+
+    return nextMap;
+  }
+
+  function parseMatchDetails(details, homeId, awayId) {
+    if (!Array.isArray(details)) return [];
+    const items = [];
+
+    for (let i = 0; i < details.length; i++) {
+      const d = details[i];
+      const isGoal = Boolean(d.scoringPlay);
+      const isRed = Boolean(d.redCard);
+      if (!isGoal && !isRed) continue;
+
+      const teamId = d.team && d.team.id ? String(d.team.id) : "";
+      const side = teamId === homeId ? "home" : teamId === awayId ? "away" : "neutral";
+      const clockVal = d.clock && typeof d.clock.value === "number" ? d.clock.value : i * 60;
+      const minute = (d.clock && d.clock.displayValue) || "";
+      const athlete = d.athletesInvolved && d.athletesInvolved[0];
+      const playerName = athlete ? (athlete.shortName || athlete.displayName || "Jogador") : "Jogador";
+
+      let tag = "";
+      if (d.ownGoal) tag = " (GC)";
+      else if (d.penaltyKick) tag = " (P)";
+
+      items.push({
+        id: `${teamId}-${clockVal}-${isGoal ? "G" : "R"}-${playerName}-${i}`,
+        type: isGoal ? "goal" : "red",
+        teamId,
+        side,
+        clockValue: clockVal,
+        minute,
+        playerName: `${playerName}${tag}`
+      });
+    }
+
+    return items.sort((a, b) => a.clockValue - b.clockValue);
+  }
+
+  function detectGoalAlerts(parsedMap) {
+    const newKeys = new Set();
+    const newlyScored = [];
+
+    for (const m of Object.values(parsedMap)) {
+      if (!m.isKey) continue;
+      for (const ev of m.events) {
+        if (ev.type !== "goal") continue;
+        const gk = `${m.key}:${ev.id}`;
+        newKeys.add(gk);
+        if (state.hasBootstrappedLive && !state.previousGoalKeys.has(gk)) {
+          newlyScored.push({ match: m, ev });
+        }
+      }
+      // Fallback caso a API atualize o placar antes dos detalhes
+      const scoreSig = `${m.key}:SCORE:${m.homeScore}-${m.awayScore}`;
+      newKeys.add(scoreSig);
+      if (
+        state.hasBootstrappedLive &&
+        m.state === "in" &&
+        (m.homeScore > 0 || m.awayScore > 0) &&
+        !state.previousGoalKeys.has(scoreSig) &&
+        newlyScored.every((n) => n.match.key !== m.key)
+      ) {
+        newlyScored.push({
+          match: m,
+          ev: { type: "goal", minute: m.displayClock, playerName: "Gol confirmado", teamId: null }
+        });
+      }
+    }
+
+    state.previousGoalKeys = newKeys;
+
+    if (newlyScored.length > 0 && state.mode === "live") {
+      for (const item of newlyScored.slice(0, 3)) {
+        const hTeam = teamBaseMap.get(item.match.homeId);
+        const aTeam = teamBaseMap.get(item.match.awayId);
+        const scorerTeam = item.ev.teamId ? teamBaseMap.get(item.ev.teamId) : null;
+        const title = scorerTeam ? `GOOOL DO ${scorerTeam.shortName.toUpperCase()}!` : "ATUALIZAÇÃO DE PLACAR!";
+        const body = `${hTeam.abbr} ${item.match.homeScore} x ${item.match.awayScore} ${aTeam.abbr} (${item.ev.minute || "Ao vivo"}) — ${item.ev.playerName}`;
+        pushToast(title, body, item.match.isCorinthians ? "corinthians" : "alert");
+      }
+      playGoalChime();
+    }
+  }
+
+  // ==========================
+  // CBF STANDINGS & TIEBREAKERS
+  // ==========================
+  function computeStandings(matchesMap, isSimulator) {
+    const table = DATA.PRE_ROUND_38_STANDINGS.map((t) => ({
+      ...t,
+      tiebreakNote: ""
+    }));
+    const rowById = new Map(table.map((t) => [t.id, t]));
+
+    for (const m of Object.values(matchesMap)) {
+      const isActive = isSimulator ? true : (m.state === "in" || m.state === "post");
+      if (!isActive) continue;
+
+      const home = rowById.get(m.homeId);
+      const away = rowById.get(m.awayId);
+      if (!home || !away) continue;
+
+      const hg = Number(m.homeScore) || 0;
+      const ag = Number(m.awayScore) || 0;
+
+      home.j += 1;
+      away.j += 1;
+      home.gp += hg;
+      home.gc += ag;
+      away.gp += ag;
+      away.gc += hg;
+      home.sg = home.gp - home.gc;
+      away.sg = away.gp - away.gc;
+
+      if (hg > ag) {
+        home.p += 3;
+        home.v += 1;
+        away.d += 1;
+      } else if (hg < ag) {
+        away.p += 3;
+        away.v += 1;
+        home.d += 1;
+      } else {
+        home.p += 1;
+        away.p += 1;
+        home.e += 1;
+        away.e += 1;
+      }
+    }
+
+    // 1. Ordena pelos 4 critérios numéricos oficiais da CBF: P -> V -> SG -> GP
+    table.sort((a, b) => {
+      if (b.p !== a.p) return b.p - a.p;
+      if (b.v !== a.v) return b.v - a.v;
+      if (b.sg !== a.sg) return b.sg - a.sg;
+      if (b.gp !== a.gp) return b.gp - a.gp;
+      return a.baseRank - b.baseRank;
+    });
+
+    // 2. Aplica o 5º critério oficial da CBF (Confronto Direto) SOMENTE quando exatamente 2 clubes empatam em P, V, SG e GP
+    const h2hPool = buildH2HPool(matchesMap, isSimulator);
+    let idx = 0;
+    while (idx < table.length) {
+      let end = idx + 1;
+      while (
+        end < table.length &&
+        table[end].p === table[idx].p &&
+        table[end].v === table[idx].v &&
+        table[end].sg === table[idx].sg &&
+        table[end].gp === table[idx].gp
+      ) {
+        end++;
+      }
+
+      if (end - idx === 2) {
+        const t1 = table[idx];
+        const t2 = table[idx + 1];
+        const cmp = compareHeadToHead(t1.id, t2.id, h2hPool);
+        if (cmp !== 0) {
+          if (cmp > 0) {
+            table[idx] = t2;
+            table[idx + 1] = t1;
+          }
+          table[idx].tiebreakNote = "Confronto Direto (+)";
+          table[idx + 1].tiebreakNote = "Confronto Direto (-)";
+        }
+      }
+      idx = end;
+    }
+
+    // 3. Anota o critério que desempatou clubes com a mesma pontuação (foco nos envolvidos no Z-4)
+    for (let i = 0; i < table.length; i++) {
+      const curr = table[i];
+      curr.rank = i + 1;
+      curr.rankDelta = curr.baseRank - curr.rank;
+
+      if (!curr.tiebreakNote) {
+        const prev = i > 0 ? table[i - 1] : null;
+        const next = i < table.length - 1 ? table[i + 1] : null;
+        const tiedNeighbor = (prev && prev.p === curr.p) ? prev : (next && next.p === curr.p ? next : null);
+        if (tiedNeighbor) {
+          curr.tiebreakNote = describeTiebreakReason(curr, tiedNeighbor);
+        }
+      }
+    }
+
+    return table;
+  }
+
+  function buildH2HPool(matchesMap, isSimulator) {
+    const pool = DATA.H2H_MATCHES_2026.map((m) => ({ ...m }));
+    const greMir = matchesMap["6273-9169"];
+    if (greMir && (isSimulator || greMir.state === "in" || greMir.state === "post")) {
+      pool.push({
+        home: "6273",
+        away: "9169",
+        hg: Number(greMir.homeScore) || 0,
+        ag: Number(greMir.awayScore) || 0
+      });
+    }
+    return pool;
+  }
+
+  function getHeadToHeadStats(idA, idB, h2hPool) {
+    let ptsA = 0;
+    let ptsB = 0;
+    let sgA = 0;
+    let sgB = 0;
+    let games = 0;
+
+    for (const m of h2hPool) {
+      if ((m.home === idA && m.away === idB) || (m.home === idB && m.away === idA)) {
+        games++;
+        const goalsA = m.home === idA ? m.hg : m.ag;
+        const goalsB = m.home === idB ? m.hg : m.ag;
+        sgA += goalsA - goalsB;
+        sgB += goalsB - goalsA;
+        if (goalsA > goalsB) ptsA += 3;
+        else if (goalsB > goalsA) ptsB += 3;
+        else {
+          ptsA += 1;
+          ptsB += 1;
+        }
+      }
+    }
+
+    return { games, ptsA, ptsB, sgA, sgB };
+  }
+
+  function compareHeadToHead(idA, idB, h2hPool) {
+    const h2h = getHeadToHeadStats(idA, idB, h2hPool);
+    if (h2h.games === 0) return 0;
+    if (h2h.ptsA !== h2h.ptsB) return h2h.ptsB - h2h.ptsA;
+    if (h2h.sgA !== h2h.sgB) return h2h.sgB - h2h.sgA;
+    return 0;
+  }
+
+  function describeTiebreakReason(a, b) {
+    if (a.v !== b.v) return "Critério: Vitórias";
+    if (a.sg !== b.sg) return "Critério: Saldo de Gols";
+    if (a.gp !== b.gp) return "Critério: Gols Pró";
+    return "Critério: Confronto Direto";
+  }
+
+  // ==========================
+  // CORINTHIANS RELEGATION ANALYZER
+  // ==========================
+  function analyzeCorinthiansStatus(standings, matchesMap, isSimulator) {
+    const rowById = new Map(standings.map((t) => [t.id, t]));
+    const corRow = rowById.get(DATA.CORINTHIANS_ID);
+    const vitRow = rowById.get("3457");
+    const mirRow = rowById.get("9169");
+    const botRow = rowById.get("6086");
+    const intRow = rowById.get("1936");
+    const greRow = rowById.get("6273");
+
+    const corMatch = matchesMap["4936-874"];
+    const intMatch = matchesMap["2022-1936"];
+    const greMirMatch = matchesMap["6273-9169"];
+    const botMatch = matchesMap["2674-6086"];
+    const vitMatch = matchesMap["3454-3457"];
+
+    const rivalEntries = [
+      { row: vitRow, match: vitMatch },
+      { row: mirRow, match: greMirMatch },
+      { row: botRow, match: botMatch },
+      { row: intRow, match: intMatch },
+      { row: greRow, match: greMirMatch }
+    ];
+
+    const rivalsAhead = rivalEntries.filter((r) => r.row.rank < corRow.rank);
+    const rivalsAheadCount = rivalsAhead.length;
+
+    const corMatchActive = isSimulator ? true : (corMatch.state === "in" || corMatch.state === "post");
+    const corWinning = corMatchActive && corMatch.awayScore > corMatch.homeScore;
+    const corDrawing = corMatchActive && corMatch.awayScore === corMatch.homeScore;
+    const corLosing = corMatchActive && corMatch.awayScore < corMatch.homeScore;
+
+    const keyMatches = [corMatch, intMatch, greMirMatch, botMatch, vitMatch];
+    const allKeyFinal = keyMatches.every((m) => m.state === "post");
+
+    // Verificação matemática de permanência garantida
+    const corMinPts = corMatch.state === "post" ? corRow.p : 44;
+    let eliminatedRivals = 0;
+
+    for (const r of rivalEntries) {
+      if (r.match.state !== "post") continue;
+      if (r.row.p < corMinPts) {
+        eliminatedRivals++;
+      } else if (corMatch.state === "post" && r.row.p === corRow.p && corRow.rank < r.row.rank) {
+        eliminatedRivals++;
+      }
+    }
+
+    const corGuaranteedSafe =
+      (corMatch.state === "post" && corMatch.awayScore >= corMatch.homeScore) ||
+      eliminatedRivals >= 2;
+
+    let statusCode = "SAFE_LIVE_OR_PRE";
+    let theme = "pre";
+    let badgeText = "PRÉ-JOGO • 38ª RODADA";
+    let headline = "PRATICAMENTE SALVO — DEPENDE SÓ DE SI";
+    let subtext =
+      "O Corinthians começa a última rodada em 14º com 44 pontos e SG 0. Um empate contra o Remo sela a permanência na Série A; mesmo perdendo, só cai com 4 resultados extremos simultâneos.";
+
+    if (corGuaranteedSafe || (allKeyFinal && corRow.rank <= 16)) {
+      statusCode = "SAFE_CONFIRMED";
+      theme = "safe";
+      badgeText = "MATEMATICAMENTE SALVO";
+      headline = "SÉRIE A 2027 GARANTIDA!";
+      subtext =
+        corMatch.state === "post" && corMatch.awayScore >= corMatch.homeScore
+          ? `Com ${corRow.p} pontos na tabela final (${corRow.rank}º lugar), o Timão não pode mais ser alcançado pelo Z-4.`
+          : `Permanência confirmada em ${corRow.rank}º lugar com ${corRow.p} pontos: os concorrentes diretos não podem mais jogar o Corinthians para o Z-4.`;
+    } else if (allKeyFinal && corRow.rank >= 17) {
+      statusCode = "RELEGATED_CONFIRMED";
+      theme = "danger";
+      badgeText = "FIM DA RODADA • Z-4";
+      headline = "REBAIXAMENTO CONFIRMADO";
+      subtext = `Com todos os jogos encerrados, o Corinthians terminou em ${corRow.rank}º lugar com ${corRow.p} pontos (SG ${formatSigned(corRow.sg)}).`;
+    } else if (corRow.rank >= 17) {
+      statusCode = "IN_Z4_LIVE";
+      theme = "danger";
+      badgeText = isSimulator ? "SIMULAÇÃO • Z-4" : "ALERTA MÁXIMO • Z-4 AO VIVO";
+      headline = `NO Z-4 AGORA (${corRow.rank}º LUGAR)!`;
+      subtext = `Neste momento, ${rivalsAheadCount} rivais diretos estão à frente do Corinthians na tabela. Se a rodada terminasse agora, o Timão estaria rebaixado.`;
+    } else if (corMatchActive && corLosing) {
+      statusCode = "WARNING_LOSING";
+      theme = "warning";
+      badgeText = isSimulator ? "SIMULAÇÃO • ALERTA" : "EM ALERTA AO VIVO";
+      headline = `PERDENDO, MAS FORA DO Z-4 (${corRow.rank}º)`;
+      const diff = corMatch.homeScore - corMatch.awayScore;
+      subtext = `O Corinthians perde por ${diff} gol(s) de diferença (SG ${formatSigned(corRow.sg)}), mas segue fora da zona de rebaixamento com ${rivalsAheadCount} de 4 rivais necessários à frente.`;
+    } else if (corMatchActive && (corWinning || corDrawing)) {
+      statusCode = "SAFE_LIVE_OR_PRE";
+      theme = "safe";
+      badgeText = isSimulator ? "SIMULAÇÃO • SÉRIE A" : "SEGURO AO VIVO";
+      headline = corWinning
+        ? `SEGURO NA SÉRIE A (${corRow.rank}º • ${corRow.p} PTS)`
+        : `EMPATE SELA A SÉRIE A (${corRow.rank}º • ${corRow.p} PTS)`;
+      subtext = corWinning
+        ? `Vencendo o Remo por ${corMatch.awayScore} a ${corMatch.homeScore}, o Timão chega a ${corRow.p} pontos e elimina qualquer risco matemático de queda.`
+        : `Com o empate parcial (${corMatch.homeScore}x${corMatch.awayScore}), o Timão soma ${corRow.p} pontos — acima do teto máximo de Internacional e Grêmio (44 pts).`;
+    }
+
+    // Diagnóstico detalhado dos 5 fatores
+    const conditions = buildConditionDiagnostics(
+      { corRow, vitRow, mirRow, botRow, intRow, greRow },
+      { corMatch, intMatch, greMirMatch, botMatch, vitMatch },
+      { corMatchActive, corWinning, corDrawing, corLosing },
+      standings
+    );
+
+    return {
+      statusCode,
+      theme,
+      badgeText,
+      headline,
+      subtext,
+      corRow,
+      rivalsAheadCount,
+      rivalsAhead,
+      corGuaranteedSafe,
+      allKeyFinal,
+      conditions
+    };
+  }
+
+  function buildConditionDiagnostics(rows, matches, flags, standings) {
+    const { corRow, vitRow, mirRow, botRow, intRow, greRow } = rows;
+    const { corMatch, intMatch, greMirMatch, botMatch, vitMatch } = matches;
+    const { corMatchActive, corWinning, corDrawing, corLosing } = flags;
+
+    // 1. Remo x Corinthians
+    let c1Status = "ok";
+    let c1Title = "Remo x Corinthians";
+    let c1Badge = "PRÉ-JOGO";
+    let c1Detail = "Vitória ou empate leva a 45+ pts e garante a Série A na hora.";
+    if (corMatchActive) {
+      if (corWinning) {
+        c1Status = "ok";
+        c1Badge = "TIMÃO VENCENDO";
+        c1Detail = `Placar ${corMatch.homeScore}x${corMatch.awayScore} leva o COR a ${corRow.p} pts. Risco ZERO de queda.`;
+      } else if (corDrawing) {
+        c1Status = "ok";
+        c1Badge = "EMPATE BASTA";
+        c1Detail = `Com ${corRow.p} pts e SG ${formatSigned(corRow.sg)}, Inter e Grêmio (máx. 44 pts) não alcançam mais.`;
+      } else {
+        c1Status = "danger";
+        c1Badge = "TIMÃO PERDENDO";
+        c1Detail = `Derrota por ${corMatch.homeScore - corMatch.awayScore} gol(s) mantém COR em 44 pts e reduz SG para ${formatSigned(corRow.sg)}.`;
+      }
+    }
+
+    // 2. Cruzeiro x Internacional (cálculo exato de SG / GP / Confronto Direto)
+    const sgGapInt = corRow.sg - intRow.sg; // Positivo = COR na frente no SG
+    const intAhead = intRow.rank < corRow.rank;
+    const intActive = intMatch.state === "in" || intMatch.state === "post";
+    let c2Status = "ok";
+    let c2Badge = "INTER ATRÁS";
+    let c2Detail = "";
+
+    if (corRow.p >= 45) {
+      c2Status = "ok";
+      c2Badge = "SEM ALCANCE";
+      c2Detail = `Com COR chegando a ${corRow.p} pts, o Inter (máx. 44 pts) não pode ultrapassar.`;
+    } else if (intAhead) {
+      c2Status = "danger";
+      c2Badge = "INTER ULTRAPASSOU!";
+      c2Detail = `INT (${intRow.p} pts, SG ${formatSigned(intRow.sg)}, GP ${intRow.gp}) está à frente do COR (${corRow.p} pts, SG ${formatSigned(corRow.sg)}, GP ${corRow.gp})${intRow.tiebreakNote ? ` via ${intRow.tiebreakNote}` : ""}.`;
+    } else if (intMatch.state === "post" && intRow.p < 44) {
+      c2Status = "ok";
+      c2Badge = "ELIMINADO";
+      c2Detail = `Inter fechou com ${intRow.p} pts e não ameaça mais o Corinthians.`;
+    } else {
+      // Ainda não ultrapassou, calcula quantos gols combinados faltam (considerando derrota mínima do COR se pré-jogo)
+      const intWinning = intActive && intMatch.awayScore > intMatch.homeScore;
+      const goalsToEqualSG = Math.max(0, sgGapInt);
+      // Nota: INT tem vantagem no confronto direto (6x0) se empatar em P, V, SG e GP!
+      c2Status = intWinning || corLosing ? "warn" : "ok";
+      c2Badge = intWinning ? `INTER VENCE (${intMatch.homeScore}x${intMatch.awayScore})` : "PRECISA DE GOLEADA";
+      if (intRow.p === corRow.p) {
+        c2Detail = `Ambos com 44 pts e 11V. Timão tem SG ${formatSigned(corRow.sg)} vs ${formatSigned(intRow.sg)} do Inter (faltam ${goalsToEqualSG} gol(s) combinados para igualar o SG; no empate exato de SG e GP, Inter leva no Confronto Direto).`;
+      } else {
+        c2Detail = `Inter (41 pts, SG -7) precisa vencer o Cruzeiro e tirar diferença combinada de 7+ gols no saldo (ex.: COR perder de 3 e INT vencer por 4).`;
+      }
+    }
+
+    // 3. Santos x Botafogo
+    const botAhead = botRow.rank < corRow.rank;
+    let c3Status = botAhead ? "danger" : "ok";
+    let c3Badge = botAhead ? "BOTAFOGO À FRENTE" : "BOTAFOGO ATRÁS";
+    let c3Detail = "";
+    if (corRow.p >= 45 && botRow.p <= 44) {
+      c3Status = "ok";
+      c3Badge = "ATRÁS DO TIMÃO";
+      c3Detail = `Botafogo tem ${botRow.p} pts; com COR a ${corRow.p} pts, precisa vencer (46 pts) ou já ficou atrás.`;
+    } else if (botAhead) {
+      c3Status = "danger";
+      c3Badge = `${botRow.p} PTS (${botRow.rank}º)`;
+      c3Detail = `Botafogo soma ${botRow.p} pts (SG ${formatSigned(botRow.sg)}) e está à frente do Corinthians.`;
+    } else if (botMatch.state === "post") {
+      c3Status = "ok";
+      c3Badge = "SEM RISCO";
+      c3Detail = `Botafogo encerrou com ${botRow.p} pts (SG ${formatSigned(botRow.sg)}), atrás do Timão.`;
+    } else {
+      c3Status = botMatch.state === "in" && botMatch.awayScore === botMatch.homeScore ? "ok" : "warn";
+      c3Badge = `${botRow.p} PTS`;
+      c3Detail = `Botafogo (43 pts, SG ${formatSigned(botRow.sg)}) ultrapassa COR se vencer na Vila Belmiro (46 pts), ou se empatar com derrota corintiana por 12+ gols.`;
+    }
+
+    // 4. Grêmio x Mirassol (Confronto Direto!)
+    const mirAhead = mirRow.rank < corRow.rank;
+    const greAhead = greRow.rank < corRow.rank;
+    const greMirActive = greMirMatch.state === "in" || greMirMatch.state === "post";
+    let c4Status = "ok";
+    let c4Badge = "DUELO DIRETO";
+    let c4Detail = "";
+
+    if (greAhead && mirAhead) {
+      c4Status = "danger";
+      c4Badge = "AMBOS À FRENTE!";
+      c4Detail = `Grêmio (${greRow.p} pts, SG ${formatSigned(greRow.sg)}) e Mirassol (${mirRow.p} pts) estão ambos acima do COR.`;
+    } else if (greAhead) {
+      c4Status = "warn";
+      c4Badge = "GRÊMIO PASSOU";
+      c4Detail = `Grêmio (${greRow.p} pts, SG ${formatSigned(greRow.sg)}) passou o COR, mas Mirassol (${mirRow.p} pts) ficou atrás.`;
+    } else if (mirAhead) {
+      c4Status = greMirMatch.state === "post" ? "ok" : "warn";
+      c4Badge = "MIRASSOL À FRENTE";
+      c4Detail = `Mirassol (${mirRow.p} pts) está à frente, mas com esse resultado o Grêmio (${greRow.p} pts, SG ${formatSigned(greRow.sg)}) não alcança o COR!`;
+    } else if (greMirActive && greMirMatch.homeScore === greMirMatch.awayScore) {
+      c4Status = "ok";
+      c4Badge = "EMPATE AJUDA COR";
+      c4Detail = `Empate mantém Mirassol (45) à frente se COR perder, mas elimina o Grêmio (${greRow.p} pts).`;
+    } else {
+      c4Status = "ok";
+      c4Badge = "BENEFICIA O TIMÃO";
+      c4Detail = `Como jogam entre si: se Mirassol vencer/empatar, Grêmio não chega a 44 pts. Se Grêmio vencer (44 pts), ainda precisa tirar 9 gols de saldo (COR tem 6x0 no confronto direto).`;
+    }
+
+    // 5. Vasco x Vitória (Critério de Vitórias!)
+    const vitAhead = vitRow.rank < corRow.rank;
+    let c5Status = vitAhead ? "warn" : "ok";
+    let c5Badge = vitAhead ? `VIT À FRENTE (${vitRow.v}V)` : `TIMÃO NA FRENTE`;
+    let c5Detail = "";
+    if (corRow.p > vitRow.p) {
+      c5Status = "ok";
+      c5Badge = "SUPERADO NOS PTS";
+      c5Detail = `Com ${corRow.p} pts, o Corinthians supera o Vitória (${vitRow.p} pts).`;
+    } else {
+      c5Status = vitAhead ? "warn" : "ok";
+      c5Badge = `${vitRow.p} PTS • ${vitRow.v}V`;
+      c5Detail = `Vitória já tem ${vitRow.v} vitórias contra ${corRow.v} do COR. Se o Timão não vencer o Remo, o Vitória fica à frente pelo 2º critério (V), mesmo perdendo para o Vasco.`;
+    }
+
+    return [
+      {
+        id: "cor",
+        title: c1Title,
+        status: c1Status,
+        badge: c1Badge,
+        detail: c1Detail,
+        meter: null
+      },
+      {
+        id: "int",
+        title: "Internacional & Saldo de Gols",
+        status: c2Status,
+        badge: c2Badge,
+        detail: c2Detail,
+        meter: {
+          leftLabel: `SG COR: ${formatSigned(corRow.sg)}`,
+          rightLabel: `SG INT: ${formatSigned(intRow.sg)}`,
+          gapText: sgGapInt > 0 ? `Vantagem COR: +${sgGapInt}` : sgGapInt === 0 ? "Saldo empatado (INT leva no CD)" : `INT +${Math.abs(sgGapInt)} à frente`,
+          pct: Math.max(8, Math.min(92, 50 + sgGapInt * 4))
+        }
+      },
+      {
+        id: "bot",
+        title: "Santos x Botafogo",
+        status: c3Status,
+        badge: c3Badge,
+        detail: c3Detail,
+        meter: null
+      },
+      {
+        id: "gremir",
+        title: "Grêmio x Mirassol (Duelo Direto)",
+        status: c4Status,
+        badge: c4Badge,
+        detail: c4Detail,
+        meter: null
+      },
+      {
+        id: "vit",
+        title: "Vasco x Vitória (Critério Vitórias)",
+        status: c5Status,
+        badge: c5Badge,
+        detail: c5Detail,
+        meter: null
+      }
+    ];
+  }
+
+  // ==========================
+  // RENDERING
+  // ==========================
+  function renderAll() {
+    const isSimulator = false;
+    const matchesMap = getActiveMatches();
+    const standings = computeStandings(matchesMap, isSimulator);
+    const analysis = analyzeCorinthiansStatus(standings, matchesMap, isSimulator);
+
+    renderHeaderControls();
+    renderHero(analysis, matchesMap["4936-874"]);
+    renderConditions(analysis.conditions);
+    renderMatches(matchesMap, standings, isSimulator);
+    renderStandingsTable(standings, analysis.corRow);
+    renderEventsFeed(matchesMap, isSimulator);
+    renderSyncStatus();
+  }
+
+  function renderHeaderControls() {
+    const btnSound = document.getElementById("btn-sound");
+    if (btnSound) {
+      btnSound.classList.toggle("active", state.soundEnabled);
+      btnSound.textContent = state.soundEnabled ? "🔊 Som Ativo" : "🔇 Som";
+      btnSound.title = state.soundEnabled ? "Desativar alerta sonoro de gol" : "Ativar alerta sonoro quando sair gol";
+    }
+  }
+
+  function renderSyncStatus() {
+    const dot = document.getElementById("sync-dot");
+    const text = document.getElementById("sync-text");
+    const bar = document.getElementById("sync-progress");
+    if (!dot || !text || !bar) return;
+
+    if (state.mode === "simulator") {
+      dot.className = "sync-dot sim";
+      text.textContent = "Modo Simulador (Tempo real pausado)";
+      bar.style.width = "100%";
+      return;
+    }
+
+    if (state.isFetching) {
+      dot.className = "sync-dot fetching";
+      text.textContent = "Atualizando dados ESPN...";
+      return;
+    }
+
+    if (state.lastError) {
+      dot.className = "sync-dot error";
+      text.textContent = `Falha na última coleta (${state.lastError}) — usando base`;
+    } else if (state.lastSuccessAt) {
+      dot.className = "sync-dot ok";
+      text.textContent = `Ao vivo • Atualizado ${formatTime(state.lastSuccessAt)}`;
+    } else {
+      dot.className = "sync-dot";
+      text.textContent = "Conectando à API ESPN...";
+    }
+
+    const remaining = Math.max(0, state.nextPollAt - Date.now());
+    const pct = Math.min(100, Math.max(0, ((POLL_INTERVAL_MS - remaining) / POLL_INTERVAL_MS) * 100));
+    bar.style.width = `${pct.toFixed(1)}%`;
+  }
+
+  function renderSimulatorToolbar(isSimulator) {
+    const toolbar = document.getElementById("simulator-toolbar");
+    const invite = document.getElementById("prematch-sim-invite");
+    const presetsEl = document.getElementById("sim-presets");
+    const finalToggle = document.getElementById("sim-final-toggle");
+
+    if (toolbar) toolbar.hidden = !isSimulator;
+    if (invite) {
+      const corLive = state.liveMatches["4936-874"];
+      const isPrematchLive = !isSimulator && corLive && corLive.state === "pre";
+      invite.hidden = !isPrematchLive;
+    }
+
+    if (finalToggle) {
+      finalToggle.checked = state.simTreatAsFinal;
+    }
+
+    if (presetsEl && isSimulator) {
+      presetsEl.innerHTML = DATA.SIMULATOR_PRESETS.map((p) => {
+        const activeClass = state.activePresetId === p.id ? "active" : "";
+        return `
+          <button type="button" class="preset-btn ${activeClass}" data-preset="${p.id}" title="${escapeHtml(p.description)}">
+            ${escapeHtml(p.label)}
+          </button>
+        `;
+      }).join("");
+    }
+  }
+
+  function renderHero(analysis, corMatch) {
+    const hero = document.getElementById("hero-panel");
+    if (!hero) return;
+
+    hero.className = `hero-panel theme-${analysis.theme}`;
+
+    const badge = document.getElementById("hero-badge");
+    const headline = document.getElementById("hero-headline");
+    const subtext = document.getElementById("hero-subtext");
+    const kpiPos = document.getElementById("kpi-pos");
+    const kpiPts = document.getElementById("kpi-pts");
+    const kpiWins = document.getElementById("kpi-wins");
+    const kpiSg = document.getElementById("kpi-sg");
+    const gaugeText = document.getElementById("rivals-gauge-text");
+    const gaugeFill = document.getElementById("rivals-gauge-fill");
+
+    const { corRow, rivalsAheadCount } = analysis;
+
+    badge.textContent = analysis.badgeText;
+    headline.textContent = analysis.headline;
+    subtext.textContent = analysis.subtext;
+
+    kpiPos.textContent = `${corRow.rank}º`;
+    kpiPts.textContent = String(corRow.p);
+    kpiWins.textContent = String(corRow.v);
+    kpiSg.textContent = formatSigned(corRow.sg);
+
+    const pct = Math.min(100, (rivalsAheadCount / 4) * 100);
+    gaugeFill.style.width = `${pct}%`;
+    gaugeText.textContent = `${rivalsAheadCount} / 4 necessários para cair`;
+
+    // Spotlight Remo x Corinthians
+    const homeTeam = teamBaseMap.get(corMatch.homeId);
+    const awayTeam = teamBaseMap.get(corMatch.awayId);
+
+    document.getElementById("spot-clock").textContent = formatMatchClockLabel(corMatch);
+    document.getElementById("spot-clock").className = `match-clock state-${corMatch.state}`;
+    document.getElementById("spot-venue").textContent = corMatch.venue;
+    document.getElementById("spot-home-logo").src = homeTeam.logo;
+    document.getElementById("spot-home-name").textContent = homeTeam.shortName;
+    document.getElementById("spot-away-logo").src = awayTeam.logo;
+    document.getElementById("spot-away-name").textContent = awayTeam.shortName;
+    document.getElementById("spot-home-score").textContent = corMatch.state === "pre" ? "-" : String(corMatch.homeScore);
+    document.getElementById("spot-away-score").textContent = corMatch.state === "pre" ? "-" : String(corMatch.awayScore);
+
+    const countdownBox = document.getElementById("spot-countdown");
+    if (corMatch.state === "pre") {
+      countdownBox.hidden = false;
+      updateCountdownText();
+    } else {
+      countdownBox.hidden = true;
+    }
+
+    const spotEvents = document.getElementById("spot-events");
+    if (corMatch.events && corMatch.events.length > 0) {
+      spotEvents.hidden = false;
+      spotEvents.innerHTML = corMatch.events
+        .map((ev) => {
+          const t = teamBaseMap.get(ev.teamId);
+          const icon = ev.type === "goal" ? "⚽" : "🟥";
+          return `<span class="spot-event-pill">${icon} ${escapeHtml(ev.minute)} ${escapeHtml(ev.playerName)} (${t ? t.abbr : ""})</span>`;
+        })
+        .join("");
+    } else {
+      spotEvents.hidden = true;
+      spotEvents.innerHTML = "";
+    }
+  }
+
+  function renderConditions(conditions) {
+    const grid = document.getElementById("conditions-grid");
+    if (!grid) return;
+
+    grid.innerHTML = conditions
+      .map((c) => {
+        const meterHtml = c.meter
+          ? `
+            <div class="sg-meter">
+              <div class="sg-meter-labels">
+                <span>${escapeHtml(c.meter.leftLabel)}</span>
+                <span class="sg-gap-chip">${escapeHtml(c.meter.gapText)}</span>
+                <span>${escapeHtml(c.meter.rightLabel)}</span>
+              </div>
+              <div class="sg-meter-track">
+                <div class="sg-meter-fill" style="width:${c.meter.pct}%"></div>
+              </div>
+            </div>
+          `
+          : "";
+
+        return `
+          <article class="condition-card cond-${c.status}">
+            <div class="cond-head">
+              <span class="cond-title">${escapeHtml(c.title)}</span>
+              <span class="cond-badge">${escapeHtml(c.badge)}</span>
+            </div>
+            <p class="cond-detail">${escapeHtml(c.detail)}</p>
+            ${meterHtml}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderMatches(matchesMap, standings, isSimulator) {
+    const rankMap = new Map(standings.map((t) => [t.id, t]));
+    const allMatches = Object.values(matchesMap).sort((a, b) => a.priority - b.priority);
+    const keyMatches = allMatches.filter((m) => m.isKey);
+    const otherMatches = allMatches.filter((m) => !m.isKey);
+
+    const keyGrid = document.getElementById("key-matches-grid");
+    const otherGrid = document.getElementById("other-matches-grid");
+    const otherWrap = document.getElementById("other-matches-wrap");
+    const btnToggleOthers = document.getElementById("btn-toggle-others");
+
+    keyGrid.innerHTML = keyMatches.map((m) => renderMatchCardHtml(m, rankMap, isSimulator)).join("");
+    otherGrid.innerHTML = otherMatches.map((m) => renderMatchCardHtml(m, rankMap, isSimulator)).join("");
+
+    if (otherWrap && btnToggleOthers) {
+      otherWrap.hidden = !state.showOtherMatches;
+      btnToggleOthers.textContent = state.showOtherMatches
+        ? "Ocultar outros 5 jogos da rodada ▲"
+        : "Ver outros 5 jogos da 38ª rodada ▼";
+    }
+  }
+
+  function renderMatchCardHtml(m, rankMap, isSimulator) {
+    const home = rankMap.get(m.homeId) || teamBaseMap.get(m.homeId);
+    const away = rankMap.get(m.awayId) || teamBaseMap.get(m.awayId);
+    const showScore = isSimulator || m.state !== "pre";
+
+    const homeHighlight = DATA.RELEGATION_CONTENDERS.includes(m.homeId) ? "is-contender" : "";
+    const awayHighlight = DATA.RELEGATION_CONTENDERS.includes(m.awayId) ? "is-contender" : "";
+    const cardClasses = [
+      "match-card",
+      m.isCorinthians ? "match-corinthians" : "",
+      m.state === "in" ? "match-live" : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    const eventsHtml =
+      !isSimulator && m.events && m.events.length > 0
+        ? `<div class="match-events-mini">${m.events
+            .slice(-4)
+            .map((ev) => {
+              const t = teamBaseMap.get(ev.teamId);
+              const icon = ev.type === "goal" ? "⚽" : "🟥";
+              return `<span>${icon} ${escapeHtml(ev.minute)} ${escapeHtml(ev.playerName)} (${t ? t.abbr : ""})</span>`;
+            })
+            .join("")}</div>`
+        : "";
+
+    const simStepperHtml = isSimulator
+      ? `
+        <div class="sim-steppers">
+          <div class="stepper-group">
+            <span class="stepper-team">${escapeHtml(home.abbr)}</span>
+            <button type="button" class="step-btn" data-match="${m.key}" data-side="home" data-delta="-1" aria-label="Diminuir gols ${escapeHtml(home.shortName)}">−</button>
+            <button type="button" class="step-btn" data-match="${m.key}" data-side="home" data-delta="1" aria-label="Aumentar gols ${escapeHtml(home.shortName)}">+</button>
+          </div>
+          <div class="stepper-group">
+            <button type="button" class="step-btn" data-match="${m.key}" data-side="away" data-delta="-1" aria-label="Diminuir gols ${escapeHtml(away.shortName)}">−</button>
+            <button type="button" class="step-btn" data-match="${m.key}" data-side="away" data-delta="1" aria-label="Aumentar gols ${escapeHtml(away.shortName)}">+</button>
+            <span class="stepper-team">${escapeHtml(away.abbr)}</span>
+          </div>
+        </div>
+      `
+      : "";
+
+    return `
+      <article class="${cardClasses}">
+        <div class="match-card-top">
+          <span class="match-importance ${m.isKey ? "is-key" : ""}">${escapeHtml(m.importanceLabel)}</span>
+          <span class="match-clock state-${m.state}">${escapeHtml(formatMatchClockLabel(m))}</span>
+        </div>
+
+        <div class="match-scoreboard">
+          <div class="match-team ${homeHighlight}">
+            <img src="${home.logo}" alt="${escapeHtml(home.shortName)}" loading="lazy" />
+            <div class="match-team-meta">
+              <span class="team-abbr">${escapeHtml(home.abbr)}</span>
+              <span class="team-rank-tag">${home.rank}º • ${home.p}p</span>
+            </div>
+          </div>
+
+          <div class="match-score-box">
+            <span class="score-num">${showScore ? m.homeScore : "–"}</span>
+            <span class="score-x">×</span>
+            <span class="score-num">${showScore ? m.awayScore : "–"}</span>
+          </div>
+
+          <div class="match-team away ${awayHighlight}">
+            <div class="match-team-meta">
+              <span class="team-abbr">${escapeHtml(away.abbr)}</span>
+              <span class="team-rank-tag">${away.rank}º • ${away.p}p</span>
+            </div>
+            <img src="${away.logo}" alt="${escapeHtml(away.shortName)}" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="match-venue">${escapeHtml(m.venue)}</div>
+        ${eventsHtml}
+        ${simStepperHtml}
+      </article>
+    `;
+  }
+
+  function renderStandingsTable(standings, corRow) {
+    const tbody = document.getElementById("standings-tbody");
+    const btnZ4 = document.getElementById("btn-tab-z4");
+    const btnAll = document.getElementById("btn-tab-all");
+
+    if (btnZ4 && btnAll) {
+      btnZ4.classList.toggle("active", state.tableFilter === "z4");
+      btnAll.classList.toggle("active", state.tableFilter === "all");
+    }
+
+    const visibleRows = state.tableFilter === "z4" ? standings.filter((r) => r.rank >= 12) : standings;
+
+    tbody.innerHTML = visibleRows
+      .map((row) => {
+        const isCor = row.id === DATA.CORINTHIANS_ID;
+        const isZ4 = row.rank >= 17;
+        const isContender = DATA.RELEGATION_CONTENDERS.includes(row.id);
+
+        const trClasses = [
+          isCor ? "row-corinthians" : "",
+          isZ4 ? "row-z4" : "",
+          row.rank === 17 ? "row-z4-cutoff" : "",
+          !isCor && isContender ? "row-contender" : ""
+        ]
+          .filter(Boolean)
+          .join(" ");
+
+        let deltaHtml = `<span class="delta-flat">•</span>`;
+        if (row.rankDelta > 0) deltaHtml = `<span class="delta-up">▲${row.rankDelta}</span>`;
+        else if (row.rankDelta < 0) deltaHtml = `<span class="delta-down">▼${Math.abs(row.rankDelta)}</span>`;
+
+        let statusPill = "";
+        if (isCor) {
+          statusPill = isZ4
+            ? `<span class="status-tag tag-danger">NO Z-4</span>`
+            : `<span class="status-tag tag-cor">TIMÃO</span>`;
+        } else if (row.rank >= 19) {
+          statusPill = `<span class="status-tag tag-relegated">Rebaixado</span>`;
+        } else if (isZ4) {
+          statusPill = `<span class="status-tag tag-danger">Z-4</span>`;
+        } else if (row.rank <= 4) {
+          statusPill = `<span class="status-tag tag-lib">G-4</span>`;
+        }
+
+        const noteHtml = row.tiebreakNote ? `<div class="tiebreak-note">${escapeHtml(row.tiebreakNote)}</div>` : "";
+
+        return `
+          <tr class="${trClasses}">
+            <td class="col-rank">${row.rank}º</td>
+            <td class="col-delta">${deltaHtml}</td>
+            <td class="col-team">
+              <div class="team-cell">
+                <img src="${row.logo}" alt="${escapeHtml(row.shortName)}" loading="lazy" />
+                <div>
+                  <span class="team-cell-name">${escapeHtml(row.shortName)}</span>
+                  ${statusPill}
+                  ${noteHtml}
+                </div>
+              </div>
+            </td>
+            <td class="col-pts"><strong>${row.p}</strong></td>
+            <td>${row.j}</td>
+            <td>${row.v}</td>
+            <td>${row.e}</td>
+            <td>${row.d}</td>
+            <td>${row.gp}</td>
+            <td>${row.gc}</td>
+            <td class="col-sg ${row.sg < 0 ? "neg" : row.sg > 0 ? "pos" : ""}">${formatSigned(row.sg)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  function renderEventsFeed(matchesMap, isSimulator) {
+    const feed = document.getElementById("events-feed");
+    if (!feed) return;
+
+    if (isSimulator) {
+      feed.innerHTML = `<div class="feed-empty">Modo Simulador ativo. Volte para <strong>Ao Vivo</strong> para acompanhar os gols e cartões em tempo real da ESPN.</div>`;
+      return;
+    }
+
+    const allEvents = [];
+    for (const m of Object.values(matchesMap)) {
+      if (!m.isKey || !m.events) continue;
+      for (const ev of m.events) {
+        allEvents.push({ match: m, ev });
+      }
+    }
+
+    if (allEvents.length === 0) {
+      const corState = matchesMap["4936-874"].state;
+      feed.innerHTML =
+        corState === "pre"
+          ? `<div class="feed-empty">Os jogos decisivos começam hoje às <strong>21h30 (BRT)</strong>. Os gols e cartões dos 5 jogos-chave aparecerão aqui automaticamente.</div>`
+          : `<div class="feed-empty">Nenhum gol ou expulsão registrado nos 5 jogos decisivos até o momento.</div>`;
+      return;
+    }
+
+    allEvents.sort((a, b) => b.ev.clockValue - a.ev.clockValue);
+
+    feed.innerHTML = allEvents
+      .map(({ match, ev }) => {
+        const home = teamBaseMap.get(match.homeId);
+        const away = teamBaseMap.get(match.awayId);
+        const team = teamBaseMap.get(ev.teamId);
+        const icon = ev.type === "goal" ? "⚽" : "🟥";
+        const typeLabel = ev.type === "goal" ? "GOL" : "CARTÃO VERMELHO";
+
+        return `
+          <div class="feed-item ${match.isCorinthians ? "feed-cor" : ""}">
+            <div class="feed-minute">${escapeHtml(ev.minute || "•")}</div>
+            <div class="feed-body">
+              <div class="feed-title">${icon} <strong>${typeLabel}</strong> — ${escapeHtml(ev.playerName)} (${team ? escapeHtml(team.shortName) : ""})</div>
+              <div class="feed-match">${escapeHtml(home.abbr)} ${match.homeScore} × ${match.awayScore} ${escapeHtml(away.abbr)}</div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // ==========================
+  // COUNTDOWN, TOASTS & AUDIO
+  // ==========================
+  function updateCountdownText() {
+    const el = document.getElementById("spot-countdown-val");
+    if (!el) return;
+
+    const targetMs = Date.parse(DATA.KICKOFF_ISO);
+    const diff = targetMs - Date.now();
+    if (diff <= 0) {
+      el.textContent = "Horário da partida atingido — aguardando apito inicial";
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const hours = Math.floor(totalSec / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    el.textContent = `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+  }
+
+  function pushToast(title, body, variant) {
+    const container = document.getElementById("toast-container");
+    if (!container) return;
+
+    const div = document.createElement("div");
+    div.className = `toast-card toast-${variant || "alert"}`;
+    div.innerHTML = `<div class="toast-title">${escapeHtml(title)}</div><div class="toast-body">${escapeHtml(body)}</div>`;
+    container.appendChild(div);
+
     setTimeout(() => {
-      document.body.classList.remove("egg-tape-stop");
-    }, 1150);
-  });
+      div.classList.add("leaving");
+      setTimeout(() => div.remove(), 350);
+    }, 6500);
+  }
 
-  // Inicializar na Vitrola Vazia
-  renderCrate();
-  setEmptyTurntableState();
-  updateRigTransform();
-  runPreloader();
-})();
+  function playGoalChime() {
+    if (!state.soundEnabled) return;
+    try {
+      const Ctx = global.AudioContext || global.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.09);
+        osc.stop(now + idx * 0.09 + 0.3);
+      });
+    } catch (_) {
+      // Ignora bloqueio de áudio automático
+    }
+  }
+
+  // ==========================
+  // SIMULATOR ACTIONS
+  // ==========================
+  function enterSimulator(presetId) {
+    state.mode = "simulator";
+    if (presetId) {
+      applyPreset(presetId);
+    } else {
+      // Copia placares atuais (se já ao vivo) ou zera para 0x0
+      state.simMatches = cloneMatches(state.liveMatches);
+      state.activePresetId = null;
+      renderAll();
+    }
+  }
+
+  function exitSimulator() {
+    state.mode = "live";
+    state.nextPollAt = Date.now() + POLL_INTERVAL_MS;
+    renderAll();
+    fetchScoreboard();
+  }
+
+  function applyPreset(presetId) {
+    const preset = DATA.SIMULATOR_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    state.mode = "simulator";
+    state.activePresetId = preset.id;
+    state.simMatches = createInitialMatches("sim");
+
+    for (const [key, pair] of Object.entries(preset.scores)) {
+      if (state.simMatches[key]) {
+        state.simMatches[key].homeScore = pair[0];
+        state.simMatches[key].awayScore = pair[1];
+      }
+    }
+    renderAll();
+  }
+
+  function adjustSimGoal(matchKey, side, delta) {
+    if (state.mode !== "simulator") return;
+    const m = state.simMatches[matchKey];
+    if (!m) return;
+
+    state.activePresetId = null;
+    if (side === "home") {
+      m.homeScore = Math.max(0, m.homeScore + delta);
+    } else {
+      m.awayScore = Math.max(0, m.awayScore + delta);
+    }
+    renderAll();
+  }
+
+  // ==========================
+  // HELPERS
+  // ==========================
+  function formatMatchClockLabel(m) {
+    if (state.mode === "simulator") {
+      return state.simTreatAsFinal ? "FIM (SIM)" : "SIMULADO";
+    }
+    if (m.state === "in") return `● ${m.displayClock}`;
+    if (m.state === "post") return "ENCERRADO";
+    return "HOJE 21:30";
+  }
+
+  function formatSigned(num) {
+    if (num > 0) return `+${num}`;
+    return String(num);
+  }
+
+  function formatTime(date) {
+    return date.toLocaleTimeString("pt-BR", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // ==========================
+  // EVENT BINDING & BOOTSTRAP
+  // ==========================
+  function bindEvents() {
+    document.getElementById("btn-refresh").addEventListener("click", () => {
+      fetchScoreboard();
+    });
+
+    document.getElementById("btn-sound").addEventListener("click", () => {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) playGoalChime();
+      renderHeaderControls();
+    });
+
+    document.getElementById("btn-toggle-others").addEventListener("click", () => {
+      state.showOtherMatches = !state.showOtherMatches;
+      renderAll();
+    });
+
+    document.getElementById("btn-tab-z4").addEventListener("click", () => {
+      state.tableFilter = "z4";
+      renderAll();
+    });
+
+    document.getElementById("btn-tab-all").addEventListener("click", () => {
+      state.tableFilter = "all";
+      renderAll();
+    });
+  }
+
+  function startTimers() {
+    if (pollTimerId) clearInterval(pollTimerId);
+    if (tickTimerId) clearInterval(tickTimerId);
+
+    pollTimerId = setInterval(() => {
+      if (state.mode === "live") {
+        fetchScoreboard();
+      }
+    }, POLL_INTERVAL_MS);
+
+    tickTimerId = setInterval(() => {
+      renderSyncStatus();
+      updateCountdownText();
+    }, 1000);
+  }
+
+  function init() {
+    bindEvents();
+    renderAll();
+    fetchScoreboard();
+    startTimers();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})(window);
