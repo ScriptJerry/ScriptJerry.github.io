@@ -14,10 +14,9 @@
   const fixtureMap = new Map(DATA.ROUND_38_FIXTURES.map((f) => [f.key, f]));
 
   const state = {
-    mode: "live", // "live" | "simulator"
-    simTreatAsFinal: false,
-    activePresetId: null,
+    mode: "live", // "live"
     tableFilter: "z4", // "z4" | "all"
+    showExtraCols: false,
     showOtherMatches: false,
     soundEnabled: false,
     isFetching: false,
@@ -471,48 +470,54 @@
     let statusCode = "SAFE_LIVE_OR_PRE";
     let theme = "pre";
     let badgeText = "PRÉ-JOGO • 38ª RODADA";
+    let moodText = "😌 Tranquilo na Fiel";
     let headline = "PRATICAMENTE SALVO — DEPENDE SÓ DE SI";
     let subtext =
-      "O Corinthians começa a última rodada em 14º com 44 pontos e SG 0. Um empate contra o Remo sela a permanência na Série A; mesmo perdendo, só cai com 4 resultados extremos simultâneos.";
+      "Em 14º (44 pts, SG 0), um empate contra o Remo sela a Série A; derrota só rebaixa com 4 tropeços extremos.";
 
     if (corGuaranteedSafe || (allKeyFinal && corRow.rank <= 16)) {
       statusCode = "SAFE_CONFIRMED";
       theme = "safe";
       badgeText = "MATEMATICAMENTE SALVO";
+      moodText = "😌 Missão Cumprida";
       headline = "SÉRIE A 2027 GARANTIDA!";
       subtext =
         corMatch.state === "post" && corMatch.awayScore >= corMatch.homeScore
-          ? `Com ${corRow.p} pontos na tabela final (${corRow.rank}º lugar), o Timão não pode mais ser alcançado pelo Z-4.`
-          : `Permanência confirmada em ${corRow.rank}º lugar com ${corRow.p} pontos: os concorrentes diretos não podem mais jogar o Corinthians para o Z-4.`;
+          ? `Com ${corRow.p} pontos (${corRow.rank}º lugar), o Timão não pode mais ser alcançado pelo Z-4.`
+          : `Permanência confirmada em ${corRow.rank}º com ${corRow.p} pontos pelos resultados dos concorrentes.`;
     } else if (allKeyFinal && corRow.rank >= 17) {
       statusCode = "RELEGATED_CONFIRMED";
       theme = "danger";
       badgeText = "FIM DA RODADA • Z-4";
+      moodText = "😔 Queda Confirmada";
       headline = "REBAIXAMENTO CONFIRMADO";
-      subtext = `Com todos os jogos encerrados, o Corinthians terminou em ${corRow.rank}º lugar com ${corRow.p} pontos (SG ${formatSigned(corRow.sg)}).`;
+      subtext = `Fim dos jogos: o Corinthians terminou em ${corRow.rank}º com ${corRow.p} pts (SG ${formatSigned(corRow.sg)}).`;
     } else if (corRow.rank >= 17) {
       statusCode = "IN_Z4_LIVE";
       theme = "danger";
-      badgeText = isSimulator ? "SIMULAÇÃO • Z-4" : "ALERTA MÁXIMO • Z-4 AO VIVO";
+      badgeText = "ALERTA MÁXIMO • Z-4 AO VIVO";
+      moodText = "🚨 Sufoco Máximo!";
       headline = `NO Z-4 AGORA (${corRow.rank}º LUGAR)!`;
-      subtext = `Neste momento, ${rivalsAheadCount} rivais diretos estão à frente do Corinthians na tabela. Se a rodada terminasse agora, o Timão estaria rebaixado.`;
+      subtext = `${rivalsAheadCount} rivais diretos estão à frente agora — o Timão precisa de gol ou tropeço rival.`;
     } else if (corMatchActive && corLosing) {
       statusCode = "WARNING_LOSING";
       theme = "warning";
-      badgeText = isSimulator ? "SIMULAÇÃO • ALERTA" : "EM ALERTA AO VIVO";
+      badgeText = "EM ALERTA AO VIVO";
+      moodText = (rivalsAheadCount >= 3 || (corRow.sg - intRow.sg) <= 2) ? "💓 Coração a Mil" : "👀 Olho no Placar";
       headline = `PERDENDO, MAS FORA DO Z-4 (${corRow.rank}º)`;
       const diff = corMatch.homeScore - corMatch.awayScore;
-      subtext = `O Corinthians perde por ${diff} gol(s) de diferença (SG ${formatSigned(corRow.sg)}), mas segue fora da zona de rebaixamento com ${rivalsAheadCount} de 4 rivais necessários à frente.`;
+      subtext = `Derrota por ${diff} gol(s) (SG ${formatSigned(corRow.sg)}), mas apenas ${rivalsAheadCount} de 4 rivais necessários estão à frente.`;
     } else if (corMatchActive && (corWinning || corDrawing)) {
       statusCode = "SAFE_LIVE_OR_PRE";
       theme = "safe";
-      badgeText = isSimulator ? "SIMULAÇÃO • SÉRIE A" : "SEGURO AO VIVO";
+      badgeText = "SEGURO AO VIVO";
+      moodText = "😎 Tudo Sob Controle";
       headline = corWinning
         ? `SEGURO NA SÉRIE A (${corRow.rank}º • ${corRow.p} PTS)`
         : `EMPATE SELA A SÉRIE A (${corRow.rank}º • ${corRow.p} PTS)`;
       subtext = corWinning
-        ? `Vencendo o Remo por ${corMatch.awayScore} a ${corMatch.homeScore}, o Timão chega a ${corRow.p} pontos e elimina qualquer risco matemático de queda.`
-        : `Com o empate parcial (${corMatch.homeScore}x${corMatch.awayScore}), o Timão soma ${corRow.p} pontos — acima do teto máximo de Internacional e Grêmio (44 pts).`;
+        ? `Vencendo o Remo por ${corMatch.awayScore}x${corMatch.homeScore}, o Timão chega a ${corRow.p} pontos e zera qualquer risco.`
+        : `Empate parcial (${corMatch.homeScore}x${corMatch.awayScore}) leva a ${corRow.p} pts — acima do máximo de Inter e Grêmio (44).`;
     }
 
     // Diagnóstico detalhado dos 5 fatores
@@ -527,6 +532,7 @@
       statusCode,
       theme,
       badgeText,
+      moodText,
       headline,
       subtext,
       corRow,
@@ -672,6 +678,9 @@
         title: c1Title,
         status: c1Status,
         badge: c1Badge,
+        summary: corMatchActive
+          ? (corLosing ? `Perdendo por ${corMatch.homeScore - corMatch.awayScore} gol(s) (SG ${formatSigned(corRow.sg)})` : `Pontuando (${corRow.p} pts) — risco zero`)
+          : "Empate ou vitória garante 45+ pts e Série A na hora",
         detail: c1Detail,
         meter: null
       },
@@ -680,6 +689,9 @@
         title: "Internacional & Saldo de Gols",
         status: c2Status,
         badge: c2Badge,
+        summary: corRow.p >= 45
+          ? "Sem alcance matemático com COR a 45+ pts"
+          : (intAhead ? `Inter à frente (SG ${formatSigned(intRow.sg)} vs ${formatSigned(corRow.sg)})` : `Faltam ${Math.max(1, sgGapInt)} gol(s) combinados no SG`),
         detail: c2Detail,
         meter: {
           leftLabel: `SG COR: ${formatSigned(corRow.sg)}`,
@@ -693,6 +705,7 @@
         title: "Santos x Botafogo",
         status: c3Status,
         badge: c3Badge,
+        summary: botAhead ? `Botafogo à frente com ${botRow.p} pts` : "Botafogo (43 pts) precisa vencer na Vila Belmiro",
         detail: c3Detail,
         meter: null
       },
@@ -701,6 +714,9 @@
         title: "Grêmio x Mirassol (Duelo Direto)",
         status: c4Status,
         badge: c4Badge,
+        summary: greAhead && mirAhead
+          ? "Ambos à frente do Corinthians na tabela"
+          : "Empate ou vitória do Mirassol elimina o Grêmio",
         detail: c4Detail,
         meter: null
       },
@@ -709,6 +725,7 @@
         title: "Vasco x Vitória (Critério Vitórias)",
         status: c5Status,
         badge: c5Badge,
+        summary: corRow.p > vitRow.p ? "Superado na pontuação" : `Vitória tem ${vitRow.v}V contra ${corRow.v}V do Timão`,
         detail: c5Detail,
         meter: null
       }
@@ -737,7 +754,7 @@
     const btnSound = document.getElementById("btn-sound");
     if (btnSound) {
       btnSound.classList.toggle("active", state.soundEnabled);
-      btnSound.textContent = state.soundEnabled ? "🔊 Som Ativo" : "🔇 Som";
+      btnSound.textContent = state.soundEnabled ? "🔊" : "🔇";
       btnSound.title = state.soundEnabled ? "Desativar alerta sonoro de gol" : "Ativar alerta sonoro quando sair gol";
     }
   }
@@ -813,6 +830,7 @@
     hero.className = `hero-panel theme-${analysis.theme}`;
 
     const badge = document.getElementById("hero-badge");
+    const mood = document.getElementById("hero-mood");
     const headline = document.getElementById("hero-headline");
     const subtext = document.getElementById("hero-subtext");
     const kpiPos = document.getElementById("kpi-pos");
@@ -825,6 +843,7 @@
     const { corRow, rivalsAheadCount } = analysis;
 
     badge.textContent = analysis.badgeText;
+    if (mood) mood.textContent = analysis.moodText;
     headline.textContent = analysis.headline;
     subtext.textContent = analysis.subtext;
 
@@ -835,7 +854,7 @@
 
     const pct = Math.min(100, (rivalsAheadCount / 4) * 100);
     gaugeFill.style.width = `${pct}%`;
-    gaugeText.textContent = `${rivalsAheadCount} / 4 necessários para cair`;
+    gaugeText.textContent = `${rivalsAheadCount} / 4 para cair`;
 
     // Spotlight Remo x Corinthians
     const homeTeam = teamBaseMap.get(corMatch.homeId);
@@ -879,8 +898,11 @@
     const grid = document.getElementById("conditions-grid");
     if (!grid) return;
 
+    const statusIconMap = { ok: "✅", warn: "⚠️", danger: "🚨" };
+
     grid.innerHTML = conditions
       .map((c) => {
+        const icon = statusIconMap[c.status] || "ℹ️";
         const meterHtml = c.meter
           ? `
             <div class="sg-meter">
@@ -897,14 +919,25 @@
           : "";
 
         return `
-          <article class="condition-card cond-${c.status}">
-            <div class="cond-head">
-              <span class="cond-title">${escapeHtml(c.title)}</span>
-              <span class="cond-badge">${escapeHtml(c.badge)}</span>
+          <details class="cond-accordion cond-${c.status}">
+            <summary class="cond-summary">
+              <div class="cond-sum-left">
+                <span class="cond-icon" aria-hidden="true">${icon}</span>
+                <div class="cond-sum-text">
+                  <span class="cond-title">${escapeHtml(c.title)}</span>
+                  <span class="cond-short">${escapeHtml(c.summary)}</span>
+                </div>
+              </div>
+              <div class="cond-sum-right">
+                <span class="cond-badge">${escapeHtml(c.badge)}</span>
+                <span class="cond-chevron" aria-hidden="true">▾</span>
+              </div>
+            </summary>
+            <div class="cond-body">
+              <p class="cond-detail">${escapeHtml(c.detail)}</p>
+              ${meterHtml}
             </div>
-            <p class="cond-detail">${escapeHtml(c.detail)}</p>
-            ${meterHtml}
-          </article>
+          </details>
         `;
       })
       .join("");
@@ -912,8 +945,9 @@
 
   function renderMatches(matchesMap, standings, isSimulator) {
     const rankMap = new Map(standings.map((t) => [t.id, t]));
+    const corRow = rankMap.get(DATA.CORINTHIANS_ID);
     const allMatches = Object.values(matchesMap).sort((a, b) => a.priority - b.priority);
-    const keyMatches = allMatches.filter((m) => m.isKey);
+    const keyMatches = allMatches.filter((m) => m.isKey && !m.isCorinthians);
     const otherMatches = allMatches.filter((m) => !m.isKey);
 
     const keyGrid = document.getElementById("key-matches-grid");
@@ -921,8 +955,8 @@
     const otherWrap = document.getElementById("other-matches-wrap");
     const btnToggleOthers = document.getElementById("btn-toggle-others");
 
-    keyGrid.innerHTML = keyMatches.map((m) => renderMatchCardHtml(m, rankMap, isSimulator)).join("");
-    otherGrid.innerHTML = otherMatches.map((m) => renderMatchCardHtml(m, rankMap, isSimulator)).join("");
+    keyGrid.innerHTML = keyMatches.map((m) => renderMatchCardHtml(m, rankMap, corRow, isSimulator)).join("");
+    otherGrid.innerHTML = otherMatches.map((m) => renderMatchCardHtml(m, rankMap, corRow, isSimulator)).join("");
 
     if (otherWrap && btnToggleOthers) {
       otherWrap.hidden = !state.showOtherMatches;
@@ -932,10 +966,61 @@
     }
   }
 
-  function renderMatchCardHtml(m, rankMap, isSimulator) {
+  function getMatchImpact(m, rankMap, corRow) {
+    if (!m.isKey || !corRow) return null;
+
+    if (m.key === "2022-1936") {
+      const intRow = rankMap.get("1936");
+      if (corRow.p >= 45) return { tone: "good", text: "✅ Sem risco — Timão acima de 44 pts" };
+      if (intRow.rank < corRow.rank) return { tone: "danger", text: "🚨 Inter ultrapassou o Timão!" };
+      if (m.state === "post" && intRow.p < 44) return { tone: "good", text: "✅ Inter encerrado sem alcançar o COR" };
+      if (m.state === "in" && m.awayScore > m.homeScore) {
+        return { tone: "warn", text: `⚠️ Inter vence — faltam +${Math.max(1, corRow.sg - intRow.sg)} no SG` };
+      }
+      if (m.state === "in") return { tone: "good", text: "✅ Placar ajuda — Inter fora de alcance" };
+      return { tone: "info", text: "🛡️ Inter precisa vencer e tirar 7+ gols no SG" };
+    }
+
+    if (m.key === "6273-9169") {
+      const greRow = rankMap.get("6273");
+      const mirRow = rankMap.get("9169");
+      if (corRow.p >= 45) return { tone: "good", text: "✅ Sem risco — Timão acima de 44 pts" };
+      if (greRow.rank < corRow.rank && mirRow.rank < corRow.rank) {
+        return { tone: "danger", text: "🚨 Grêmio e Mirassol ambos à frente!" };
+      }
+      if (greRow.rank < corRow.rank) return { tone: "warn", text: "⚠️ Grêmio passou o Timão no saldo" };
+      if (m.state !== "pre" && m.homeScore <= m.awayScore) {
+        return { tone: "good", text: "✅ Ajuda: Grêmio não alcança 44 pts" };
+      }
+      if (m.state === "in" && m.homeScore > m.awayScore) {
+        return { tone: "warn", text: `⚠️ Grêmio vence — faltam +${Math.max(1, corRow.sg - greRow.sg)} no SG` };
+      }
+      return { tone: "info", text: "🔥 Duelo direto: empate ou Mirassol elimina o Grêmio" };
+    }
+
+    if (m.key === "2674-6086") {
+      const botRow = rankMap.get("6086");
+      if (botRow.rank < corRow.rank) return { tone: "warn", text: `⚠️ Botafogo passou o Timão (${botRow.p} pts)` };
+      if (m.state === "post") return { tone: "good", text: "✅ Botafogo terminou atrás do COR" };
+      if (m.state === "in") return { tone: "good", text: "✅ Placar ajuda — Botafogo atrás" };
+      return { tone: "info", text: "👀 Botafogo só passa se vencer na Vila" };
+    }
+
+    if (m.key === "3454-3457") {
+      const vitRow = rankMap.get("3457");
+      if (corRow.p > vitRow.p) return { tone: "good", text: "✅ Timão superou o Vitória nos pontos" };
+      if (vitRow.rank < corRow.rank) return { tone: "info", text: `ℹ️ Vitória à frente pelo critério de vitórias (${vitRow.v}V)` };
+      return { tone: "good", text: "✅ Timão à frente do Vitória" };
+    }
+
+    return null;
+  }
+
+  function renderMatchCardHtml(m, rankMap, corRow, isSimulator) {
     const home = rankMap.get(m.homeId) || teamBaseMap.get(m.homeId);
     const away = rankMap.get(m.awayId) || teamBaseMap.get(m.awayId);
     const showScore = isSimulator || m.state !== "pre";
+    const impact = getMatchImpact(m, rankMap, corRow);
 
     const homeHighlight = DATA.RELEGATION_CONTENDERS.includes(m.homeId) ? "is-contender" : "";
     const awayHighlight = DATA.RELEGATION_CONTENDERS.includes(m.awayId) ? "is-contender" : "";
@@ -946,6 +1031,10 @@
     ]
       .filter(Boolean)
       .join(" ");
+
+    const impactHtml = impact
+      ? `<div class="match-impact-pill impact-${impact.tone}">${escapeHtml(impact.text)}</div>`
+      : "";
 
     const eventsHtml =
       !isSimulator && m.events && m.events.length > 0
@@ -958,23 +1047,6 @@
             })
             .join("")}</div>`
         : "";
-
-    const simStepperHtml = isSimulator
-      ? `
-        <div class="sim-steppers">
-          <div class="stepper-group">
-            <span class="stepper-team">${escapeHtml(home.abbr)}</span>
-            <button type="button" class="step-btn" data-match="${m.key}" data-side="home" data-delta="-1" aria-label="Diminuir gols ${escapeHtml(home.shortName)}">−</button>
-            <button type="button" class="step-btn" data-match="${m.key}" data-side="home" data-delta="1" aria-label="Aumentar gols ${escapeHtml(home.shortName)}">+</button>
-          </div>
-          <div class="stepper-group">
-            <button type="button" class="step-btn" data-match="${m.key}" data-side="away" data-delta="-1" aria-label="Diminuir gols ${escapeHtml(away.shortName)}">−</button>
-            <button type="button" class="step-btn" data-match="${m.key}" data-side="away" data-delta="1" aria-label="Aumentar gols ${escapeHtml(away.shortName)}">+</button>
-            <span class="stepper-team">${escapeHtml(away.abbr)}</span>
-          </div>
-        </div>
-      `
-      : "";
 
     return `
       <article class="${cardClasses}">
@@ -1007,21 +1079,31 @@
           </div>
         </div>
 
+        ${impactHtml}
         <div class="match-venue">${escapeHtml(m.venue)}</div>
         ${eventsHtml}
-        ${simStepperHtml}
       </article>
     `;
   }
 
   function renderStandingsTable(standings, corRow) {
+    const tableEl = document.getElementById("standings-table");
     const tbody = document.getElementById("standings-tbody");
     const btnZ4 = document.getElementById("btn-tab-z4");
     const btnAll = document.getElementById("btn-tab-all");
+    const btnCols = document.getElementById("btn-toggle-cols");
 
     if (btnZ4 && btnAll) {
       btnZ4.classList.toggle("active", state.tableFilter === "z4");
       btnAll.classList.toggle("active", state.tableFilter === "all");
+    }
+
+    if (tableEl) {
+      tableEl.classList.toggle("show-extra-cols", state.showExtraCols);
+    }
+    if (btnCols) {
+      btnCols.textContent = state.showExtraCols ? "− Colunas" : "+ Colunas";
+      btnCols.setAttribute("aria-expanded", String(state.showExtraCols));
     }
 
     const visibleRows = state.tableFilter === "z4" ? standings.filter((r) => r.rank >= 12) : standings;
@@ -1075,12 +1157,12 @@
               </div>
             </td>
             <td class="col-pts"><strong>${row.p}</strong></td>
-            <td>${row.j}</td>
+            <td class="col-extra">${row.j}</td>
             <td>${row.v}</td>
-            <td>${row.e}</td>
-            <td>${row.d}</td>
+            <td class="col-extra">${row.e}</td>
+            <td class="col-extra">${row.d}</td>
             <td>${row.gp}</td>
-            <td>${row.gc}</td>
+            <td class="col-extra">${row.gc}</td>
             <td class="col-sg ${row.sg < 0 ? "neg" : row.sg > 0 ? "pos" : ""}">${formatSigned(row.sg)}</td>
           </tr>
         `;
@@ -1147,7 +1229,7 @@
     const targetMs = Date.parse(DATA.KICKOFF_ISO);
     const diff = targetMs - Date.now();
     if (diff <= 0) {
-      el.textContent = "Horário da partida atingido — aguardando apito inicial";
+      el.textContent = "Aguardando apito inicial";
       return;
     }
 
@@ -1316,6 +1398,14 @@
       state.tableFilter = "all";
       renderAll();
     });
+
+    const btnCols = document.getElementById("btn-toggle-cols");
+    if (btnCols) {
+      btnCols.addEventListener("click", () => {
+        state.showExtraCols = !state.showExtraCols;
+        renderAll();
+      });
+    }
   }
 
   function startTimers() {

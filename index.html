@@ -20,15 +20,14 @@
         <img src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Corinthians" class="brand-crest" />
         <div class="brand-text">
           <span class="brand-title">TIMÃO MONITOR</span>
-          <span class="brand-sub">BRASILEIRÃO 2026 • 38ª RODADA</span>
+          <span class="brand-sub">38ª RODADA • 2026</span>
         </div>
       </div>
 
       <div class="header-controls">
-        <span class="live-pill">● TEMPO REAL</span>
-
-        <button type="button" id="btn-sound" class="icon-btn" title="Ativar alerta sonoro quando sair gol">🔇 Som</button>
-        <button type="button" id="btn-refresh" class="icon-btn" title="Atualizar placares agora">↻ Atualizar</button>
+        <span class="live-pill">● AO VIVO</span>
+        <button type="button" id="btn-sound" class="icon-btn" title="Ativar alerta sonoro quando sair gol" aria-label="Alerta sonoro">🔇</button>
+        <button type="button" id="btn-refresh" class="icon-btn" title="Atualizar placares agora" aria-label="Atualizar placares">↻</button>
       </div>
     </div>
 
@@ -43,106 +42,109 @@
         </div>
       </div>
     </div>
+
+    <nav class="quick-nav" aria-label="Navegação rápida">
+      <div class="container quick-nav-inner">
+        <a href="#sec-hero" class="quick-link">Placar</a>
+        <a href="#sec-rivais" class="quick-link">Rivais</a>
+        <a href="#sec-tabela" class="quick-link">Tabela</a>
+        <a href="#sec-contas" class="quick-link">Contas</a>
+        <a href="#sec-lances" class="quick-link">Lances</a>
+      </div>
+    </nav>
   </header>
 
   <main class="container main-content">
-    <!-- Painel Hero de Status -->
-    <section id="hero-panel" class="hero-panel theme-pre" aria-live="polite">
-      <div class="hero-left">
-        <div class="hero-badge-row">
-          <img src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Escudo do Corinthians" class="hero-crest" />
-          <span id="hero-badge" class="hero-badge">PRÉ-JOGO • 38ª RODADA</span>
+    <!-- 1º Painel Hero + Remo x Corinthians -->
+    <section id="sec-hero" class="section-anchor">
+      <div id="hero-panel" class="hero-panel theme-pre" aria-live="polite">
+        <div class="hero-left">
+          <div class="hero-badge-row">
+            <img src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Escudo do Corinthians" class="hero-crest" />
+            <span id="hero-badge" class="hero-badge">PRÉ-JOGO • 38ª RODADA</span>
+            <span id="hero-mood" class="hero-mood">😌 Tranquilo na Fiel</span>
+          </div>
+
+          <h1 id="hero-headline" class="hero-headline">PRATICAMENTE SALVO — DEPENDE SÓ DE SI</h1>
+          <p id="hero-subtext" class="hero-subtext">Carregando status ao vivo...</p>
+
+          <div class="kpi-grid">
+            <div class="kpi-pill">
+              <span class="kpi-label">POS</span>
+              <span id="kpi-pos" class="kpi-value">14º</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">PTS</span>
+              <span id="kpi-pts" class="kpi-value">44</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">VIT</span>
+              <span id="kpi-wins" class="kpi-value">11</span>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">SG</span>
+              <span id="kpi-sg" class="kpi-value">0</span>
+            </div>
+          </div>
+
+          <div class="rivals-gauge">
+            <div class="rivals-gauge-header">
+              <span>Rivais à frente</span>
+              <strong id="rivals-gauge-text">1 / 4 para cair</strong>
+            </div>
+            <div class="rivals-gauge-track">
+              <div id="rivals-gauge-fill" class="rivals-gauge-fill" style="width: 25%"></div>
+            </div>
+          </div>
         </div>
 
-        <h1 id="hero-headline" class="hero-headline">PRATICAMENTE SALVO — DEPENDE SÓ DE SI</h1>
-        <p id="hero-subtext" class="hero-subtext">Carregando status ao vivo...</p>
+        <aside class="hero-spotlight">
+          <div class="spot-top">
+            <span class="spot-tag">JOGO DO TIMÃO</span>
+            <span id="spot-clock" class="match-clock state-pre">HOJE 21:30</span>
+          </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-pill">
-            <span class="kpi-label">POSIÇÃO</span>
-            <span id="kpi-pos" class="kpi-value">14º</span>
-          </div>
-          <div class="kpi-pill">
-            <span class="kpi-label">PONTOS</span>
-            <span id="kpi-pts" class="kpi-value">44</span>
-          </div>
-          <div class="kpi-pill">
-            <span class="kpi-label">VITÓRIAS</span>
-            <span id="kpi-wins" class="kpi-value">11</span>
-          </div>
-          <div class="kpi-pill">
-            <span class="kpi-label">SALDO (SG)</span>
-            <span id="kpi-sg" class="kpi-value">0</span>
-          </div>
-        </div>
+          <div class="spot-scoreboard">
+            <div class="spot-team">
+              <img id="spot-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/4936.png" alt="Remo" />
+              <span id="spot-home-name" class="spot-team-name">Remo</span>
+            </div>
 
-        <div class="rivals-gauge">
-          <div class="rivals-gauge-header">
-            <span>Rivais diretos à frente do Corinthians</span>
-            <strong id="rivals-gauge-text">1 / 4 necessários para cair</strong>
+            <div class="spot-scores">
+              <span id="spot-home-score" class="spot-num">-</span>
+              <span class="spot-sep">×</span>
+              <span id="spot-away-score" class="spot-num">-</span>
+            </div>
+
+            <div class="spot-team">
+              <img id="spot-away-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Corinthians" />
+              <span id="spot-away-name" class="spot-team-name">Corinthians</span>
+            </div>
           </div>
-          <div class="rivals-gauge-track">
-            <div id="rivals-gauge-fill" class="rivals-gauge-fill" style="width: 25%"></div>
+
+          <div class="spot-meta-row">
+            <span id="spot-venue" class="spot-venue">Mangueirão, Belém</span>
+            <span id="spot-countdown" class="spot-countdown">
+              <span>Início 21h30:</span>
+              <strong id="spot-countdown-val">--h --m --s</strong>
+            </span>
           </div>
-        </div>
+
+          <div id="spot-events" class="spot-events" hidden></div>
+        </aside>
       </div>
-
-      <aside class="hero-spotlight">
-        <div class="spot-top">
-          <span class="spot-tag">JOGO PRINCIPAL</span>
-          <span id="spot-clock" class="match-clock state-pre">HOJE 21:30</span>
-        </div>
-
-        <div class="spot-scoreboard">
-          <div class="spot-team">
-            <img id="spot-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/4936.png" alt="Remo" />
-            <span id="spot-home-name" class="spot-team-name">Remo</span>
-          </div>
-
-          <div class="spot-scores">
-            <span id="spot-home-score" class="spot-num">-</span>
-            <span class="spot-sep">×</span>
-            <span id="spot-away-score" class="spot-num">-</span>
-          </div>
-
-          <div class="spot-team">
-            <img id="spot-away-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/874.png" alt="Corinthians" />
-            <span id="spot-away-name" class="spot-team-name">Corinthians</span>
-          </div>
-        </div>
-
-        <div id="spot-venue" class="spot-venue">Mangueirão, Belém</div>
-
-        <div id="spot-countdown" class="spot-countdown">
-          <span>Início previsto às 21h30 (BRT):</span>
-          <strong id="spot-countdown-val">--h --m --s</strong>
-        </div>
-
-        <div id="spot-events" class="spot-events" hidden></div>
-      </aside>
     </section>
 
-    <!-- Termômetro dos 5 fatores -->
-    <section class="section-block">
+    <!-- 2º Jogos para Secar (Rivais Diretos) -->
+    <section id="sec-rivais" class="section-block section-anchor">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Termômetro &amp; Critérios de Rebaixamento</h2>
-          <p class="section-subtitle">Para o Corinthians cair para 17º, precisa perder do Remo <strong>E</strong> ser ultrapassado por <strong>4 dos 5</strong> concorrentes abaixo.</p>
-        </div>
-      </div>
-      <div id="conditions-grid" class="conditions-grid"></div>
-    </section>
-
-    <!-- Jogos Decisivos -->
-    <section class="section-block">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Jogos Decisivos da 38ª Rodada</h2>
-          <p class="section-subtitle">As 5 partidas que definem a permanência ou queda na parte inferior da tabela (todas hoje às 21h30 BRT).</p>
+          <h2 class="section-title">4 Jogos para Secar (Rivais Diretos)</h2>
+          <p class="section-subtitle">Para cair, o Timão precisa perder do Remo <strong>e</strong> ser passado por <strong>4</strong> destes 5 concorrentes.</p>
         </div>
       </div>
 
-      <div id="key-matches-grid" class="matches-grid"></div>
+      <div id="key-matches-grid" class="matches-grid rival-matches-grid"></div>
 
       <div class="other-matches-toggle-wrap">
         <button type="button" id="btn-toggle-others" class="toggle-others-btn">Ver outros 5 jogos da 38ª rodada ▼</button>
@@ -152,34 +154,37 @@
       </div>
     </section>
 
-    <!-- Tabela Ao Vivo + Feed de Lances -->
+    <!-- 3º Tabela Ao Vivo + 4º Contas + 5º Lances -->
     <section class="section-block bottom-split">
-      <div class="standings-panel card-surface">
+      <div id="sec-tabela" class="standings-panel card-surface section-anchor">
         <div class="panel-header">
           <div>
             <h2 class="section-title">Tabela Ao Vivo (Critérios CBF)</h2>
-            <p class="section-subtitle">Ordem oficial: 1º P → 2º V → 3º SG → 4º GP → 5º Confronto Direto (entre 2 clubes)</p>
+            <p class="section-subtitle">1º P → 2º V → 3º SG → 4º GP → 5º Confronto Direto (entre 2 clubes)</p>
           </div>
-          <div class="tab-switch">
-            <button type="button" id="btn-tab-z4" class="tab-btn active">Luta contra Z-4 (12º–20º)</button>
-            <button type="button" id="btn-tab-all" class="tab-btn">Completa (1º–20º)</button>
+          <div class="table-controls-row">
+            <div class="tab-switch">
+              <button type="button" id="btn-tab-z4" class="tab-btn active">Z-4 (12º–20º)</button>
+              <button type="button" id="btn-tab-all" class="tab-btn">Completa (1º–20º)</button>
+            </div>
+            <button type="button" id="btn-toggle-cols" class="cols-toggle-btn" aria-expanded="false">+ Colunas</button>
           </div>
         </div>
 
         <div class="table-scroll">
-          <table class="standings-table">
+          <table id="standings-table" class="standings-table">
             <thead>
               <tr>
                 <th class="col-rank">#</th>
                 <th class="col-delta" title="Variação em relação à 37ª rodada">Δ</th>
                 <th class="col-team">Clube</th>
                 <th class="col-pts">P</th>
-                <th>J</th>
+                <th class="col-extra">J</th>
                 <th>V</th>
-                <th>E</th>
-                <th>D</th>
+                <th class="col-extra">E</th>
+                <th class="col-extra">D</th>
                 <th>GP</th>
-                <th>GC</th>
+                <th class="col-extra">GC</th>
                 <th class="col-sg">SG</th>
               </tr>
             </thead>
@@ -194,15 +199,27 @@
         </div>
       </div>
 
-      <aside class="feed-panel card-surface">
-        <div class="panel-header">
-          <div>
-            <h2 class="section-title">Lances Decisivos</h2>
-            <p class="section-subtitle">Gols e cartões vermelhos dos 5 jogos-chave</p>
+      <div class="right-column">
+        <section id="sec-contas" class="card-surface section-anchor">
+          <div class="panel-header compact">
+            <div>
+              <h2 class="section-title">Contas &amp; Critérios do Rebaixamento</h2>
+              <p class="section-subtitle">Toque em cada item para abrir os detalhes matemáticos</p>
+            </div>
           </div>
-        </div>
-        <div id="events-feed" class="events-feed"></div>
-      </aside>
+          <div id="conditions-grid" class="conditions-grid"></div>
+        </section>
+
+        <aside id="sec-lances" class="feed-panel card-surface section-anchor">
+          <div class="panel-header compact">
+            <div>
+              <h2 class="section-title">Lances Decisivos</h2>
+              <p class="section-subtitle">Gols e expulsões dos 5 jogos-chave em tempo real</p>
+            </div>
+          </div>
+          <div id="events-feed" class="events-feed"></div>
+        </aside>
+      </div>
     </section>
   </main>
 
